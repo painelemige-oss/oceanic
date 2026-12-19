@@ -31,7 +31,7 @@ CREATE TABLE IF NOT EXISTS public.store_settings (
   pix_merchant_name VARCHAR(25) NOT NULL DEFAULT 'OCEANIC AQUARIUM',
   pix_merchant_city VARCHAR(15) NOT NULL DEFAULT 'BALNEARIO CAMBO',
   pix_expiration_seconds INTEGER NOT NULL DEFAULT 150,
-  whatsapp_number VARCHAR(30) DEFAULT '554733117000',
+  whatsapp_number VARCHAR(30) DEFAULT '',
   facebook_pixel_id VARCHAR(100) DEFAULT '',
   facebook_access_token TEXT DEFAULT '',
   facebook_test_code VARCHAR(100) DEFAULT '',
@@ -433,7 +433,7 @@ INSERT INTO public.store_settings (
   'OCEANIC AQUARIUM',
   'BALNEARIO CAMBO',
   150,
-  '554733117000'
+  ''
 )
 ON CONFLICT (id) DO NOTHING;
 
