@@ -76,21 +76,36 @@ async function createNexoraPix({
   const idemKey = normalizeIdempotencyKey(idempotencyKey || `oceanic-${Date.now()}`);
   const desc = String(description || 'Ingressos Oceanic Aquarium').slice(0, 120);
 
+  const cleanCustomerDoc =
+    customer && customer.document
+      ? String(customer.document).replace(/[^0-9A-Za-z]/g, '')
+      : '';
+  const cleanCustomerName =
+    customer && customer.name ? String(customer.name).trim().slice(0, 120) : '';
+  const cleanCustomerEmail =
+    customer && customer.email ? String(customer.email).trim() : '';
+
   const fallbackDoc =
     process.env.NEXORA_DEFAULT_CUSTOMER_DOCUMENT || generateValidFallbackCpf(idemKey);
   const fallbackName =
     process.env.NEXORA_DEFAULT_CUSTOMER_NAME || 'Visitante Oceanic Aquarium';
+  const slugNome = (cleanCustomerName || 'cliente')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]/g, '')
+    .slice(0, 14) || 'cliente';
   const fallbackEmail =
     process.env.NEXORA_DEFAULT_CUSTOMER_EMAIL ||
-    `cliente.${idemKey.slice(-10).toLowerCase().replace(/[^a-z0-9]/g, '')}@gmail.com`;
+    `${slugNome}.${idemKey.slice(-6).toLowerCase().replace(/[^a-z0-9]/g, '')}@gmail.com`;
 
   const payload = {
     amount_cents: cents,
     description: desc.length < 2 ? 'Pedido Oceanic' : desc,
     customer: {
-      name: String((customer && customer.name) || fallbackName).slice(0, 120),
-      document: String((customer && customer.document) || fallbackDoc).trim(),
-      email: String((customer && customer.email) || fallbackEmail).trim()
+      name: cleanCustomerName.length >= 2 ? cleanCustomerName : fallbackName,
+      document: cleanCustomerDoc || fallbackDoc,
+      email: cleanCustomerEmail || fallbackEmail
     }
   };
 
@@ -98,7 +113,7 @@ async function createNexoraPix({
   let text = '';
   let json = {};
 
-  // Até 3 tentativas: se retornar 503 no adquirente, renova Idempotency-Key e CPF fallback
+  // Até 3 tentativas: 1ª usa CPF informado pelo cliente; se retornar 503 no adquirente, renova nas seguintes
   for (let attempt = 1; attempt <= 3; attempt++) {
     const currentIdemKey =
       attempt === 1 ? idemKey : normalizeIdempotencyKey(`${idemKey}-r${attempt}`);
@@ -110,13 +125,12 @@ async function createNexoraPix({
             customer: {
               ...payload.customer,
               document:
-                (customer && customer.document) ||
                 process.env.NEXORA_DEFAULT_CUSTOMER_DOCUMENT ||
                 generateValidFallbackCpf(currentIdemKey),
               email:
-                (customer && customer.email) ||
+                cleanCustomerEmail ||
                 process.env.NEXORA_DEFAULT_CUSTOMER_EMAIL ||
-                `cliente.${currentIdemKey.slice(-10).toLowerCase().replace(/[^a-z0-9]/g, '')}@gmail.com`
+                `${slugNome}.${currentIdemKey.slice(-6).toLowerCase().replace(/[^a-z0-9]/g, '')}@gmail.com`
             }
           };
 

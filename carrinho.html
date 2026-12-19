@@ -52,6 +52,155 @@
         .header-table-carrinho .product-thumbnail {
             object-fit: contain;
         }
+
+        /* Modal Profissional de Identificação antes do Pix */
+        .modal-checkout-oceanic .modal-content {
+            border: 1px solid #d5dde5;
+            border-top: 5px solid #182d4a;
+            border-radius: 0 0 8px 8px;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+            overflow: hidden;
+        }
+
+        .modal-checkout-oceanic .modal-header {
+            border-bottom: 1px solid #eef2f6;
+            padding: 18px 20px 14px 20px;
+            align-items: flex-start;
+        }
+
+        .modal-checkout-oceanic .checkout-titulo {
+            color: #182d4a;
+            font-size: 19px;
+            font-weight: 700;
+            margin: 0 0 3px 0;
+            line-height: 1.25;
+            text-transform: none;
+        }
+
+        .modal-checkout-oceanic .checkout-subtitulo {
+            color: #62707f;
+            font-size: 13px;
+            margin: 0;
+            line-height: 1.35;
+        }
+
+        .modal-checkout-oceanic .modal-body {
+            padding: 16px 20px 20px 20px;
+        }
+
+        .checkout-resumo-bar {
+            background: #f4f8fb;
+            border: 1px solid #dfe9f2;
+            border-radius: 6px;
+            padding: 10px 14px;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 13.5px;
+            color: #1d252b;
+        }
+
+        .checkout-resumo-bar .resumo-pix-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            font-weight: 600;
+            color: #182d4a;
+        }
+
+        .checkout-resumo-bar .resumo-valor {
+            font-size: 16px;
+            font-weight: 700;
+            color: #ec572e;
+        }
+
+        .checkout-campo-grupo {
+            margin-bottom: 13px;
+            text-align: left;
+        }
+
+        .checkout-campo-grupo label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #182d4a;
+            margin-bottom: 5px;
+        }
+
+        .checkout-campo-grupo input {
+            width: 100%;
+            height: 44px;
+            padding: 0 13px;
+            font-size: 16px;
+            color: #1d252b;
+            background-color: #ffffff;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 6px;
+            transition: border-color 0.18s ease, box-shadow 0.18s ease;
+        }
+
+        .checkout-campo-grupo input:focus {
+            border-color: #30bbd3;
+            box-shadow: 0 0 0 3px rgba(48, 187, 211, 0.18);
+            outline: none;
+        }
+
+        .checkout-campo-grupo input.is-invalido {
+            border-color: #dc3545;
+        }
+
+        .checkout-erro-msg {
+            display: none;
+            background: #fff2f2;
+            border: 1px solid #f5c2c7;
+            color: #b02a37;
+            font-size: 13px;
+            font-weight: 500;
+            border-radius: 6px;
+            padding: 9px 12px;
+            margin-bottom: 13px;
+            text-align: left;
+        }
+
+        .btn-confirmar-checkout-pix {
+            background-color: #182d4a;
+            color: #ffffff;
+            border: none;
+            border-radius: 6px;
+            width: 100%;
+            height: 48px;
+            font-size: 14.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+            box-shadow: 0 4px 10px rgba(24, 45, 74, 0.25);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            cursor: pointer;
+            margin-top: 4px;
+            transition: background-color 0.2s ease, transform 0.1s ease;
+        }
+
+        .btn-confirmar-checkout-pix:hover,
+        .btn-confirmar-checkout-pix:focus {
+            background-color: #122437;
+            color: #ffffff;
+            outline: none;
+        }
+
+        .checkout-seguro-rodape {
+            margin-top: 12px;
+            text-align: center;
+            font-size: 12px;
+            color: #6c7a89;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
     </style>
 </head>
 
@@ -306,14 +455,69 @@
                         </div>
 
                         <div class="bnt-finalizar-compra">
-                            <a id="finalizarPedido" href="pagamento-pix.html" class="btn btn-primary">
+                            <button type="button" id="finalizarPedido" class="btn btn-primary">
                                 Finalizar Compra
-                            </a>
+                            </button>
                         </div>
                     </div>
                 </div>
             </div>
 
+        </div>
+    </div>
+
+    <!-- Modal Identificação do Comprador -->
+    <div class="modal fade modal-checkout-oceanic" id="modalIdentificacaoPix" tabindex="-1" role="dialog" aria-labelledby="tituloModalIdentificacao" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" role="document" style="max-width: 430px;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div>
+                        <h3 class="checkout-titulo" id="tituloModalIdentificacao">Dados para emissão do ingresso</h3>
+                        <p class="checkout-subtitulo">Informe os dados do titular para gerar seu QR Code Pix.</p>
+                    </div>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Fechar" style="padding: 4px 8px; margin: -4px -6px -4px auto;">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="checkout-resumo-bar">
+                        <span class="resumo-pix-tag">
+                            <i class="fa-brands fa-pix" style="color: #32bcad; font-size: 16px;"></i>
+                            Pagamento via Pix
+                        </span>
+                        <span>Total: <strong class="resumo-valor" id="js-modal-total-pix">R$ 0,00</strong></span>
+                    </div>
+
+                    <form id="js-form-identificacao-pix" novalidate>
+                        <div class="checkout-campo-grupo">
+                            <label for="checkout_nome">Nome completo *</label>
+                            <input type="text" id="checkout_nome" name="nome" autocomplete="name" maxlength="120" placeholder="Digite seu nome completo" required />
+                        </div>
+
+                        <div class="checkout-campo-grupo">
+                            <label for="checkout_cpf">CPF *</label>
+                            <input type="text" id="checkout_cpf" name="cpf" inputmode="numeric" autocomplete="off" maxlength="14" placeholder="000.000.000-00" required />
+                        </div>
+
+                        <div class="checkout-campo-grupo">
+                            <label for="checkout_telefone">Telefone / WhatsApp *</label>
+                            <input type="tel" id="checkout_telefone" name="telefone" inputmode="tel" autocomplete="tel" maxlength="15" placeholder="(00) 00000-0000" required />
+                        </div>
+
+                        <div class="checkout-erro-msg" id="js-checkout-erro"></div>
+
+                        <button type="submit" class="btn-confirmar-checkout-pix" id="js-btn-gerar-pix-final">
+                            <span>Finalizar Compra e Gerar Pix</span>
+                            <i class="fas fa-arrow-right" style="font-size: 13px;"></i>
+                        </button>
+
+                        <div class="checkout-seguro-rodape">
+                            <i class="fas fa-lock" style="color: #1e8e3e;"></i>
+                            <span>Ambiente 100% seguro • Aprovação instantânea</span>
+                        </div>
+                    </form>
+                </div>
+            </div>
         </div>
     </div>
 
@@ -792,6 +996,149 @@
                                 }).showToast();
                             }
                         });
+                });
+
+                // Máscaras de CPF e Telefone + Validação real de CPF
+                function aplicarMascaraCpf(valor) {
+                    var v = String(valor || '').replace(/\D/g, '').slice(0, 11);
+                    if (v.length > 9) {
+                        return v.replace(/(\d{3})(\d{3})(\d{3})(\d{1,2})/, '$1.$2.$3-$4');
+                    }
+                    if (v.length > 6) {
+                        return v.replace(/(\d{3})(\d{3})(\d{1,3})/, '$1.$2.$3');
+                    }
+                    if (v.length > 3) {
+                        return v.replace(/(\d{3})(\d{1,3})/, '$1.$2');
+                    }
+                    return v;
+                }
+
+                function aplicarMascaraTelefone(valor) {
+                    var v = String(valor || '').replace(/\D/g, '').slice(0, 11);
+                    if (v.length > 10) {
+                        return v.replace(/(\d{2})(\d{5})(\d{4})/, '($1) $2-$3');
+                    }
+                    if (v.length > 6) {
+                        return v.replace(/(\d{2})(\d{4})(\d{0,4})/, '($1) $2-$3');
+                    }
+                    if (v.length > 2) {
+                        return v.replace(/(\d{2})(\d{0,5})/, '($1) $2');
+                    }
+                    return v;
+                }
+
+                function validarCpfReal(cpfStr) {
+                    var cpf = String(cpfStr || '').replace(/\D/g, '');
+                    if (cpf.length !== 11) return false;
+                    if (/^(\d)\1{10}$/.test(cpf)) return false;
+
+                    var soma = 0;
+                    for (var i = 0; i < 9; i++) {
+                        soma += parseInt(cpf.charAt(i), 10) * (10 - i);
+                    }
+                    var resto = 11 - (soma % 11);
+                    if (resto === 10 || resto === 11) resto = 0;
+                    if (resto !== parseInt(cpf.charAt(9), 10)) return false;
+
+                    soma = 0;
+                    for (var j = 0; j < 10; j++) {
+                        soma += parseInt(cpf.charAt(j), 10) * (11 - j);
+                    }
+                    resto = 11 - (soma % 11);
+                    if (resto === 10 || resto === 11) resto = 0;
+                    return resto === parseInt(cpf.charAt(10), 10);
+                }
+
+                $('#checkout_cpf').on('input', function () {
+                    $(this).removeClass('is-invalido').val(aplicarMascaraCpf($(this).val()));
+                    $('#js-checkout-erro').hide();
+                });
+
+                $('#checkout_telefone').on('input', function () {
+                    $(this).removeClass('is-invalido').val(aplicarMascaraTelefone($(this).val()));
+                    $('#js-checkout-erro').hide();
+                });
+
+                $('#checkout_nome').on('input', function () {
+                    $(this).removeClass('is-invalido');
+                    $('#js-checkout-erro').hide();
+                });
+
+                // Abre o modal de identificação ao clicar em Finalizar Compra
+                $('#finalizarPedido').on('click', function (e) {
+                    e.preventDefault();
+                    var itens = lerCarrinho();
+                    if (itens.length === 0) return;
+
+                    $('#js-modal-total-pix').text($('.js-total-com-desconto').first().text());
+                    $('#js-checkout-erro').hide();
+                    $('#js-form-identificacao-pix input').removeClass('is-invalido');
+
+                    // Pré-preenche caso o cliente já tenha informado anteriormente
+                    try {
+                        var salvo = JSON.parse(localStorage.getItem('oceanic_customer') || 'null');
+                        if (salvo) {
+                            if (salvo.name && !$('#checkout_nome').val()) {
+                                $('#checkout_nome').val(salvo.name);
+                            }
+                            if (salvo.document && !$('#checkout_cpf').val()) {
+                                $('#checkout_cpf').val(aplicarMascaraCpf(salvo.document));
+                            }
+                            if (salvo.phone && !$('#checkout_telefone').val()) {
+                                $('#checkout_telefone').val(aplicarMascaraTelefone(salvo.phone));
+                            }
+                        }
+                    } catch (_) {}
+
+                    $('#modalIdentificacaoPix').modal('show');
+                    setTimeout(function () {
+                        if (!$('#checkout_nome').val()) {
+                            $('#checkout_nome').trigger('focus');
+                        }
+                    }, 300);
+                });
+
+                function exibirErroCheckout(mensagem, seletorCampo) {
+                    $('#js-checkout-erro').text(mensagem).fadeIn(150);
+                    if (seletorCampo) {
+                        $(seletorCampo).addClass('is-invalido').trigger('focus');
+                    }
+                }
+
+                $('#js-form-identificacao-pix').on('submit', function (e) {
+                    e.preventDefault();
+                    $('#js-form-identificacao-pix input').removeClass('is-invalido');
+                    $('#js-checkout-erro').hide();
+
+                    var nome = $.trim($('#checkout_nome').val()).replace(/\s+/g, ' ');
+                    var cpfDigits = String($('#checkout_cpf').val() || '').replace(/\D/g, '');
+                    var telDigits = String($('#checkout_telefone').val() || '').replace(/\D/g, '');
+
+                    if (nome.length < 5 || nome.indexOf(' ') === -1) {
+                        exibirErroCheckout('Por favor, informe seu nome completo (nome e sobrenome).', '#checkout_nome');
+                        return;
+                    }
+
+                    if (!validarCpfReal(cpfDigits)) {
+                        exibirErroCheckout('Por favor, informe um CPF válido com 11 dígitos.', '#checkout_cpf');
+                        return;
+                    }
+
+                    if (telDigits.length < 10 || telDigits.length > 11) {
+                        exibirErroCheckout('Por favor, informe um telefone com DDD válido.', '#checkout_telefone');
+                        return;
+                    }
+
+                    try {
+                        localStorage.setItem('oceanic_customer', JSON.stringify({
+                            name: nome,
+                            document: cpfDigits,
+                            phone: telDigits
+                        }));
+                    } catch (_) {}
+
+                    $('#js-btn-gerar-pix-final').prop('disabled', true).html('<i class="fas fa-circle-notch fa-spin"></i> <span>Gerando seu Pix...</span>');
+                    window.location.href = 'pagamento-pix.html';
                 });
             });
         })();

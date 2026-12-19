@@ -155,6 +155,7 @@ module.exports = async function handler(req, res) {
               customer_name: (body.customer && body.customer.name) || null,
               customer_email: (body.customer && body.customer.email) || null,
               customer_cpf: (body.customer && body.customer.document) || null,
+              customer_phone: (body.customer && body.customer.phone) || null,
               subtotal,
               discount,
               total,

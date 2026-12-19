@@ -682,11 +682,13 @@
                 var itens = [];
                 var desconto = 0;
                 var cupom = null;
+                var cliente = null;
                 try {
                     itens = JSON.parse(localStorage.getItem('oceanic_cart') || '[]');
                     if (!Array.isArray(itens)) itens = [];
                     desconto = parseFloat(localStorage.getItem('oceanic_discount') || '0') || 0;
                     cupom = localStorage.getItem('oceanic_coupon_code') || null;
+                    cliente = JSON.parse(localStorage.getItem('oceanic_customer') || 'null');
                 } catch (e) {}
 
                 var sessionId = obterOuCriarSessionId();
@@ -702,6 +704,7 @@
                         total: total,
                         discount: desconto,
                         couponCode: cupom,
+                        customer: cliente,
                         idempotencyKey: idemKey
                     })
                 })
