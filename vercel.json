@@ -6,8 +6,10 @@
     { "source": "/", "destination": "/index.html" },
     { "source": "/passaporte-4-parques", "destination": "/passaporte-natal-4-parques.html" },
     { "source": "/passaporte-5-parques", "destination": "/passaporte-natal-5-parques.html" },
+    { "source": "/oceanic-aquarium-natal", "destination": "/oceanic-aquarium-natal.html" },
     { "source": "/produto/vitrine/passaporte-natal-dez26", "destination": "/passaporte-natal-4-parques.html" },
     { "source": "/produto/vitrine/passaporte-space-natal-dez26", "destination": "/passaporte-natal-5-parques.html" },
+    { "source": "/produto/vitrine/avulso-natal-aquario", "destination": "/oceanic-aquarium-natal.html" },
     { "source": "/carrinho", "destination": "/carrinho.html" },
     { "source": "/pagamento-pix", "destination": "/pagamento-pix.html" }
   ],

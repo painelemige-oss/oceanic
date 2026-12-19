@@ -530,17 +530,17 @@ INSERT INTO public.attractions (
   ),
   (
     '343',
-    'OCEANIC AQUARIUM - COMPRE 1 GANHE +2',
+    'INGRESSO NATAL OCEANIC AQUARIUM',
     'avulso-natal-aquario',
     'Ingresso Oceanic Aquarium Natal - Compre 1 Ganhe +2 (Classic Car Show + Aventura Pirata grátis) por apenas R$ 69,90.',
     'assets/cards/card-3-ingresso-natal-aquario.png',
-    'passaporte-natal-5-parques.html',
+    'oceanic-aquarium-natal.html',
     69.90,
     259.90,
     '[
       "INGRESSO OCEANIC AQUARIUM NATAL",
-      "CLASSIC CAR SHOW GRÁTIS",
-      "AVENTURA PIRATA GRÁTIS"
+      "CORTESIA CLASSIC CAR NATAL",
+      "CORTESIA AVENTURA PIRATA NATAL"
     ]'::jsonb,
     true,
     3
@@ -609,7 +609,8 @@ FROM (
     ('ON0858', '339', 'PASSAPORTE DE NATAL 4 PARQUES', 'PASSAPORTE DA DIVERSÃO 4 PARQUES - PÚBLICO NÃO ELEGÍVEL À CAMPANHA', 169.90, 25, false),
     ('ON0859', '342', 'PASSAPORTE DE NATAL 5 PARQUES', 'PASSAPORTE DA DIVERSÃO 5 PARQUES - NATAL', 69.90, 25, true),
     ('ON0860', '342', 'PASSAPORTE DE NATAL 5 PARQUES', 'PASSAPORTE DA DIVERSÃO 5 PARQUES - PÚBLICO NÃO ELEGÍVEL À CAMPANHA', 199.90, 25, false),
-    ('ON0861', '343', 'OCEANIC AQUARIUM - COMPRE 1 GANHE +2', 'INGRESSO OCEANIC AQUARIUM NATAL - COMPRE 1 GANHE +2', 69.90, 25, true)
+    ('ON0861', '343', 'INGRESSO NATAL OCEANIC AQUARIUM', 'INGRESSO OCEANIC AQUARIUM - NATAL (COMPRE 1 GANHE +2)', 69.90, 25, true),
+    ('ON0802', '343', 'INGRESSO NATAL OCEANIC AQUARIUM', 'INGRESSO OCEANIC AQUARIUM - PÚBLICO NÃO ELEGÍVEL À CAMPANHA', 99.90, 25, false)
 ) AS t(ticket_code, attraction_code, attraction_name, name, price, max_per_order, is_promotional)
 JOIN public.attractions a ON a.code = t.attraction_code
 ON CONFLICT (ticket_code) DO UPDATE SET
