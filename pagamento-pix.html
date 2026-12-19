@@ -632,28 +632,33 @@
             }
 
             function renderizarQrCode(payload, qrCodeBase64) {
-                pixPayloadAtual = payload || '';
+                pixPayloadAtual = String(payload || '').trim();
                 window.PIX_PAYLOAD = pixPayloadAtual;
                 var container = document.getElementById('qrCodePix');
                 if (!container) return;
 
                 if (pixPayloadAtual && typeof qrcode === 'function') {
-                    var qr = qrcode(0, 'M');
-                    qr.addData(pixPayloadAtual);
-                    qr.make();
-                    container.innerHTML = qr.createSvgTag({
-                        cellSize: 8,
-                        margin: 0,
-                        scalable: true
-                    });
-                    return;
+                    try {
+                        var qr = qrcode(0, 'M');
+                        qr.addData(pixPayloadAtual);
+                        qr.make();
+                        var dataUrl = qr.createDataURL(8, 2);
+                        container.innerHTML =
+                            '<img src="' + dataUrl + '" width="325" height="325" alt="QR Code Pix" ' +
+                            'style="width:100%;height:100%;display:block;image-rendering:pixelated;" />';
+                        return;
+                    } catch (err) {
+                        console.error('[QRCode]', err);
+                    }
                 }
 
                 if (qrCodeBase64) {
                     var src = qrCodeBase64.indexOf('data:image') === 0
                         ? qrCodeBase64
                         : 'data:image/png;base64,' + qrCodeBase64;
-                    container.innerHTML = '<img src="' + src + '" alt="QR Code Pix" />';
+                    container.innerHTML =
+                        '<img src="' + src + '" width="325" height="325" alt="QR Code Pix" ' +
+                        'style="width:100%;height:100%;display:block;image-rendering:pixelated;" />';
                 }
             }
 
@@ -701,8 +706,10 @@
                     })
                 })
                     .then(function (resp) {
-                        return resp.json().then(function (data) {
-                            return { ok: resp.ok, status: resp.status, data: data };
+                        return resp.text().then(function (raw) {
+                            var parsed = null;
+                            try { parsed = JSON.parse(raw); } catch (_) {}
+                            return { ok: resp.ok, status: resp.status, data: parsed };
                         });
                     })
                     .then(function (result) {
@@ -744,24 +751,41 @@
                 }
             }
 
+            function copiarViaExecCommand(texto) {
+                var ta = document.createElement('textarea');
+                ta.value = texto;
+                ta.setAttribute('readonly', '');
+                ta.style.position = 'fixed';
+                ta.style.top = '0';
+                ta.style.left = '-9999px';
+                ta.style.fontSize = '16px';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.focus();
+                ta.select();
+                ta.setSelectionRange(0, texto.length);
+                var ok = false;
+                try {
+                    ok = document.execCommand('copy');
+                } catch (_) {
+                    ok = false;
+                }
+                document.body.removeChild(ta);
+                return ok;
+            }
+
             function copiarTexto(texto) {
-                if (navigator.clipboard && window.isSecureContext) {
-                    return navigator.clipboard.writeText(texto);
+                if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function' && window.isSecureContext) {
+                    return navigator.clipboard.writeText(texto).catch(function () {
+                        if (copiarViaExecCommand(texto)) return;
+                        throw new Error('Falha ao copiar');
+                    });
                 }
                 return new Promise(function (resolve, reject) {
-                    try {
-                        var ta = document.createElement('textarea');
-                        ta.value = texto;
-                        ta.style.position = 'fixed';
-                        ta.style.opacity = '0';
-                        document.body.appendChild(ta);
-                        ta.focus();
-                        ta.select();
-                        document.execCommand('copy');
-                        document.body.removeChild(ta);
+                    if (copiarViaExecCommand(texto)) {
                         resolve();
-                    } catch (err) {
-                        reject(err);
+                    } else {
+                        reject(new Error('Falha ao copiar'));
                     }
                 });
             }
@@ -799,15 +823,22 @@
                 }, 1000);
 
                 // Botão PIX COPIA E COLA
+                var timerFeedbackCopia = null;
                 $('#js-btn-copia-cola').on('click', function () {
+                    var $btn = $(this);
                     if (!pixPayloadAtual) {
-                        notificar('Aguarde a geração do código Pix...', '#182d4a');
+                        notificar('Aguarde alguns segundos enquanto o QR Code Pix é gerado...', '#182d4a');
                         return;
                     }
                     copiarTexto(pixPayloadAtual).then(function () {
                         notificar('Código Pix Copia e Cola copiado!', 'linear-gradient(to right, #00b09b, #96c93d)');
+                        if (timerFeedbackCopia) clearTimeout(timerFeedbackCopia);
+                        $btn.text('✓ PIX COPIADO!').css('background-color', '#1e8e3e');
+                        timerFeedbackCopia = setTimeout(function () {
+                            $btn.text('PIX COPIA E COLA').css('background-color', '');
+                        }, 2500);
                     }).catch(function () {
-                        notificar('Não foi possível copiar automaticamente.', '#dc3545');
+                        window.prompt('Copie o código Pix abaixo:', pixPayloadAtual);
                     });
                 });
 

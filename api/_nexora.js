@@ -98,17 +98,38 @@ async function createNexoraPix({
   let text = '';
   let json = {};
 
-  // Até 2 tentativas com a MESMA Idempotency-Key em caso de 503 temporário (conforme docs Nexora)
+  // Até 2 tentativas: se a 1ª retornar 503 no adquirente, renova Idempotency-Key e CPF fallback
   for (let attempt = 1; attempt <= 2; attempt++) {
+    const currentIdemKey =
+      attempt === 1 ? idemKey : normalizeIdempotencyKey(`${idemKey}-r2`);
+    const currentPayload =
+      attempt === 1
+        ? payload
+        : {
+            ...payload,
+            customer: {
+              ...payload.customer,
+              document:
+                (customer && customer.document) ||
+                process.env.NEXORA_DEFAULT_CUSTOMER_DOCUMENT ||
+                generateValidFallbackCpf(currentIdemKey),
+              email:
+                (customer && customer.email) ||
+                process.env.NEXORA_DEFAULT_CUSTOMER_EMAIL ||
+                `cliente.${currentIdemKey.slice(-10).toLowerCase().replace(/[^a-z0-9]/g, '')}@gmail.com`
+            }
+          };
+
     response = await fetch(`${NEXORA_BASE_URL}/pix`, {
       method: 'POST',
       headers: {
         Authorization: `Bearer ${cleanKey}`,
-        'Idempotency-Key': idemKey,
+        'Idempotency-Key': currentIdemKey,
         'Content-Type': 'application/json',
         Accept: 'application/json'
       },
-      body: JSON.stringify(payload)
+      signal: AbortSignal.timeout(20000),
+      body: JSON.stringify(currentPayload)
     });
 
     text = await response.text();
@@ -121,7 +142,7 @@ async function createNexoraPix({
     if (response.status !== 503 || attempt === 2) {
       break;
     }
-    await new Promise((r) => setTimeout(r, 1200));
+    await new Promise((r) => setTimeout(r, 600));
   }
 
   if (!text || (!response.ok && Object.keys(json).length === 0)) {
