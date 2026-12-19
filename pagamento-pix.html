@@ -617,72 +617,115 @@
             }
 
             var pixPayloadAtual = '';
+            var nexoraPaymentId = null;
             var pedidoIdSupabase = null;
+            var pagamentoConfirmado = false;
 
-            function renderizarQrCode(payload) {
-                pixPayloadAtual = payload;
-                window.PIX_PAYLOAD = payload;
+            function mostrarLoadingQrCode() {
+                var container = document.getElementById('qrCodePix');
+                if (!container) return;
+                container.innerHTML =
+                    '<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;color:#182d4a;gap:10px;">' +
+                    '<i class="fas fa-circle-notch fa-spin" style="font-size:34px;"></i>' +
+                    '<span style="font-size:13px;font-weight:600;">Gerando QR Code Pix...</span>' +
+                    '</div>';
+            }
+
+            function renderizarQrCode(payload, qrCodeBase64) {
+                pixPayloadAtual = payload || '';
+                window.PIX_PAYLOAD = pixPayloadAtual;
                 var container = document.getElementById('qrCodePix');
                 if (!container) return;
 
-                if (typeof qrcode === 'function') {
+                if (pixPayloadAtual && typeof qrcode === 'function') {
                     var qr = qrcode(0, 'M');
-                    qr.addData(payload);
+                    qr.addData(pixPayloadAtual);
                     qr.make();
                     container.innerHTML = qr.createSvgTag({
                         cellSize: 8,
                         margin: 0,
                         scalable: true
                     });
+                    return;
+                }
+
+                if (qrCodeBase64) {
+                    var src = qrCodeBase64.indexOf('data:image') === 0
+                        ? qrCodeBase64
+                        : 'data:image/png;base64,' + qrCodeBase64;
+                    container.innerHTML = '<img src="' + src + '" alt="QR Code Pix" />';
                 }
             }
 
-            function registrarPedidoSupabase() {
-                try {
-                    var itens = JSON.parse(localStorage.getItem('oceanic_cart') || '[]');
-                    if (!Array.isArray(itens) || itens.length === 0) return;
-                    var desconto = parseFloat(localStorage.getItem('oceanic_discount') || '0') || 0;
-                    var cupom = localStorage.getItem('oceanic_coupon_code') || null;
-
-                    fetch('/api/orders', {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({
-                            sessionId: obterOuCriarSessionId(),
-                            items: itens,
-                            discount: desconto,
-                            couponCode: cupom
-                        })
-                    })
-                        .then(function (resp) {
-                            if (!resp.ok) throw new Error('local');
-                            return resp.json();
-                        })
-                        .then(function (res) {
-                            if (res && res.order && res.order.pix_payload) {
-                                pedidoIdSupabase = res.order.id;
-                                if (!window.CUSTOM_PIX_PAYLOAD) {
-                                    renderizarQrCode(res.order.pix_payload);
-                                }
-                            }
-                        })
-                        .catch(function () {});
-                } catch (e) {}
-            }
-
-            function gerarNovoPix() {
+            function renderizarFallbackLocal() {
                 var sufixo = Math.floor(100000 + Math.random() * 900000);
                 var total = obterTotalPedido();
                 var payload = window.CUSTOM_PIX_PAYLOAD || gerarPayloadPix(total, sufixo);
-                renderizarQrCode(payload);
-                registrarPedidoSupabase();
+                renderizarQrCode(payload, null);
             }
 
-            // Permite injetar um Pix real de gateway externo se necessário
+            function gerarNovoPix() {
+                if (pagamentoConfirmado) return;
+
+                if (window.CUSTOM_PIX_PAYLOAD) {
+                    renderizarQrCode(window.CUSTOM_PIX_PAYLOAD, null);
+                    return;
+                }
+
+                mostrarLoadingQrCode();
+
+                var itens = [];
+                var desconto = 0;
+                var cupom = null;
+                try {
+                    itens = JSON.parse(localStorage.getItem('oceanic_cart') || '[]');
+                    if (!Array.isArray(itens)) itens = [];
+                    desconto = parseFloat(localStorage.getItem('oceanic_discount') || '0') || 0;
+                    cupom = localStorage.getItem('oceanic_coupon_code') || null;
+                } catch (e) {}
+
+                var sessionId = obterOuCriarSessionId();
+                var total = obterTotalPedido();
+                var idemKey = 'oceanic-' + sessionId.slice(-20) + '-' + Math.round(total * 100) + '-' + Date.now();
+
+                fetch('/api/pix', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        sessionId: sessionId,
+                        items: itens,
+                        total: total,
+                        discount: desconto,
+                        couponCode: cupom,
+                        idempotencyKey: idemKey
+                    })
+                })
+                    .then(function (resp) {
+                        return resp.json().then(function (data) {
+                            return { ok: resp.ok, status: resp.status, data: data };
+                        });
+                    })
+                    .then(function (result) {
+                        var res = result.data;
+                        if (result.ok && res && res.pix && (res.pix.copyPaste || res.pix.qrCodeBase64)) {
+                            nexoraPaymentId = res.paymentId || null;
+                            pedidoIdSupabase = res.orderId || null;
+                            renderizarQrCode(res.pix.copyPaste, res.pix.qrCodeBase64);
+                        } else {
+                            // Fallback local (ex.: localhost PHP ou antes de configurar NEXORA_API_KEY na Vercel)
+                            renderizarFallbackLocal();
+                        }
+                    })
+                    .catch(function () {
+                        renderizarFallbackLocal();
+                    });
+            }
+
+            // Permite injetar um Pix manualmente se necessário
             window.definirPixPayload = function (novoPayload) {
                 if (!novoPayload) return;
                 window.CUSTOM_PIX_PAYLOAD = novoPayload;
-                renderizarQrCode(novoPayload);
+                renderizarQrCode(novoPayload, null);
             };
 
             function notificar(texto, cor) {
@@ -737,7 +780,11 @@
                 }
 
                 atualizarTextoExpiracao();
-                setInterval(function () {
+                var timerExpiracao = setInterval(function () {
+                    if (pagamentoConfirmado) {
+                        clearInterval(timerExpiracao);
+                        return;
+                    }
                     segundosExpiracao -= 1;
                     if (segundosExpiracao < 0) {
                         segundosExpiracao = 150;
@@ -750,7 +797,10 @@
 
                 // Botão PIX COPIA E COLA
                 $('#js-btn-copia-cola').on('click', function () {
-                    if (!pixPayloadAtual) return;
+                    if (!pixPayloadAtual) {
+                        notificar('Aguarde a geração do código Pix...', '#182d4a');
+                        return;
+                    }
                     copiarTexto(pixPayloadAtual).then(function () {
                         notificar('Código Pix Copia e Cola copiado!', 'linear-gradient(to right, #00b09b, #96c93d)');
                     }).catch(function () {
@@ -765,6 +815,7 @@
                 var timerVerificar = null;
 
                 function iniciarContagemVerificacao(segundosIniciais) {
+                    if (pagamentoConfirmado) return;
                     segundosVerificar = segundosIniciais;
                     $btnVerificar.prop('disabled', true).removeClass('is-liberado');
                     if (timerVerificar) clearInterval(timerVerificar);
@@ -790,24 +841,50 @@
                 iniciarContagemVerificacao(25);
 
                 $btnVerificar.on('click', function () {
-                    if ($btnVerificar.prop('disabled')) return;
+                    if ($btnVerificar.prop('disabled') || pagamentoConfirmado) return;
 
-                    if (!pedidoIdSupabase) {
+                    if (!nexoraPaymentId) {
                         notificar('Pagamento ainda não identificado. Caso já tenha pago, aguarde alguns instantes.', '#182d4a');
                         iniciarContagemVerificacao(25);
                         return;
                     }
 
-                    fetch('/api/orders?id=' + encodeURIComponent(pedidoIdSupabase))
+                    $btnVerificar.prop('disabled', true);
+                    $labelVerificar.text('VERIFICANDO...');
+
+                    var urlConsulta = '/api/pix?paymentId=' + encodeURIComponent(nexoraPaymentId);
+                    if (pedidoIdSupabase) {
+                        urlConsulta += '&orderId=' + encodeURIComponent(pedidoIdSupabase);
+                    }
+
+                    fetch(urlConsulta)
                         .then(function (resp) {
-                            if (!resp.ok) throw new Error('local');
+                            if (!resp.ok) throw new Error('erro_consulta');
                             return resp.json();
                         })
                         .then(function (res) {
-                            if (res && res.order && res.order.status === 'paid') {
-                                notificar('Pagamento confirmado com sucesso!', 'linear-gradient(to right, #00b09b, #96c93d)');
-                                $btnVerificar.prop('disabled', true).removeClass('is-liberado');
+                            if (res && res.paid) {
+                                pagamentoConfirmado = true;
+                                clearInterval(timerExpiracao);
+                                if (timerVerificar) clearInterval(timerVerificar);
+                                try {
+                                    localStorage.removeItem('oceanic_cart');
+                                    localStorage.removeItem('oceanic_discount');
+                                    localStorage.removeItem('oceanic_coupon_code');
+                                } catch (e) {}
+                                atualizarBadgeCarrinho();
+                                $btnVerificar
+                                    .prop('disabled', true)
+                                    .removeClass('is-liberado')
+                                    .css('background-color', '#1e8e3e');
                                 $labelVerificar.text('PAGAMENTO APROVADO');
+                                notificar('Pagamento Pix confirmado com sucesso!', 'linear-gradient(to right, #00b09b, #96c93d)');
+                            } else if (res && res.canceled) {
+                                segundosExpiracao = 150;
+                                atualizarTextoExpiracao();
+                                gerarNovoPix();
+                                notificar('Cobrança expirada. Geramos um novo Pix automaticamente.', '#182d4a');
+                                iniciarContagemVerificacao(25);
                             } else {
                                 notificar('Pagamento ainda não identificado. Caso já tenha pago, aguarde alguns instantes.', '#182d4a');
                                 iniciarContagemVerificacao(25);

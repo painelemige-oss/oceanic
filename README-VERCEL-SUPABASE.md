@@ -1,21 +1,20 @@
-# Oceanic Aquarium - Deploy Vercel + Supabase
+# Oceanic Aquarium - Deploy Vercel + Nexora Pay (+ Supabase Opcional)
 
-## 1. Configurar o Banco no Supabase
-1. Acesse seu projeto no **Supabase** e abra o menu **SQL Editor**.
-2. Copie todo o conteúdo de `supabase/schema.sql` (ou `oceanic-aquarium-supabase.sql` na Área de Trabalho), cole no editor e clique em **Run**.
-3. Para alterar sua **Chave Pix**, nome do recebedor ou cidade, edite a linha `default` na tabela `store_settings` pelo **Table Editor** do Supabase (ou defina nas variáveis de ambiente da Vercel).
+## 1. Configurar Gateway Pix Nexora Pay na Vercel (Sem precisar de Banco!)
+1. Crie sua chave de API na Nexora Pay em: `https://www.nexorapay.me/platform.html#integracoes` (escopos `payments:write` e `payments:read`).
+2. No painel da **Vercel** (**Settings → Environment Variables**), adicione:
+   - `NEXORA_API_KEY` = sua chave `nx_live_...` (ou `nx_test_...` para testes Sandbox)
+   - *(Opcional)* `NEXORA_WEBHOOK_SECRET` = segredo `nxwhsec_...` do webhook
+3. Faça **Redeploy** na Vercel e pronto: a página `/pagamento-pix.html` já vai gerar QR Code e Pix Copia e Cola reais via `POST https://www.nexorapay.me/api/v1/pix` e consultar confirmação em tempo real via `GET https://www.nexorapay.me/api/v1/payments/{id}`!
 
-## 2. Hospedar na Vercel
-1. Suba esta pasta `oceanic-aquarium` para um repositório GitHub (ou rode `npx vercel` dentro da pasta).
-2. No painel da Vercel (**Settings → Environment Variables**), adicione:
-   - `SUPABASE_URL` = URL do seu projeto Supabase (`https://xxxx.supabase.co`)
-   - `SUPABASE_ANON_KEY` = chave `anon` `public` do Supabase
-   - `SUPABASE_SERVICE_ROLE_KEY` = chave `service_role` do Supabase
-   - *(Opcional)* `PIX_KEY`, `PIX_MERCHANT_NAME`, `PIX_MERCHANT_CITY`, `PIX_WEBHOOK_SECRET`
-3. Clique em **Deploy**.
+### URL do Webhook na Nexora Pay (Opcional)
+- Em `https://www.nexorapay.me/platform.html#webhooks`, cadastre:
+  `https://ingresso-oceanicquarium.vercel.app/api/webhook-nexora`
+- Marque os eventos `payment.succeeded`, `payment.failed`, `payment.canceled` e `payment.refunded`.
 
-## 3. Endpoints Serverless Incluídos (`api/`)
-- `POST /api/orders`: Grava o pedido e os ingressos nas tabelas `orders` e `order_items` do Supabase e gera o Pix Copia e Cola EMVCo.
-- `GET /api/orders?id=<uuid>`: Verifica o status do pagamento quando o cliente clica em **VERIFICAR PAGAMENTO**.
-- `POST /api/coupons`: Valida cupons cadastrados na tabela `coupons` do Supabase.
-- `POST /api/webhook-pix`: Recebe confirmação de gateway externo (`{ "txid": "...", "status": "paid" }`) e aprova o pedido automaticamente.
+---
+
+## 2. Banco de Dados Supabase (Opcional)
+Se quiser salvar o histórico de pedidos, logs de webhook e gerenciar cupons de desconto:
+1. Abra o **SQL Editor** do Supabase, cole `supabase/schema.sql` e clique em **Run**.
+2. Adicione na Vercel: `SUPABASE_URL`, `SUPABASE_ANON_KEY` e `SUPABASE_SERVICE_ROLE_KEY`.

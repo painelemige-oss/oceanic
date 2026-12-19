@@ -31,6 +31,8 @@ CREATE TABLE IF NOT EXISTS public.store_settings (
   pix_merchant_name VARCHAR(25) NOT NULL DEFAULT 'OCEANIC AQUARIUM',
   pix_merchant_city VARCHAR(15) NOT NULL DEFAULT 'BALNEARIO CAMBO',
   pix_expiration_seconds INTEGER NOT NULL DEFAULT 150,
+  nexora_api_key TEXT DEFAULT '',
+  nexora_webhook_secret TEXT DEFAULT '',
   whatsapp_number VARCHAR(30) DEFAULT '',
   facebook_pixel_id VARCHAR(100) DEFAULT '',
   facebook_access_token TEXT DEFAULT '',
@@ -39,6 +41,8 @@ CREATE TABLE IF NOT EXISTS public.store_settings (
 );
 
 DROP TRIGGER IF EXISTS trg_store_settings_updated_at ON public.store_settings;
+ALTER TABLE public.store_settings ADD COLUMN IF NOT EXISTS nexora_api_key TEXT DEFAULT '';
+ALTER TABLE public.store_settings ADD COLUMN IF NOT EXISTS nexora_webhook_secret TEXT DEFAULT '';
 CREATE TRIGGER trg_store_settings_updated_at
   BEFORE UPDATE ON public.store_settings
   FOR EACH ROW EXECUTE FUNCTION public.set_updated_at();
@@ -221,10 +225,14 @@ CREATE TABLE IF NOT EXISTS public.payment_logs (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   order_id UUID REFERENCES public.orders(id) ON DELETE SET NULL,
   pix_txid VARCHAR(60),
+  event_id VARCHAR(100),
   event_type VARCHAR(60) NOT NULL,
   payload JSONB NOT NULL DEFAULT '{}'::jsonb,
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
+
+ALTER TABLE public.payment_logs ADD COLUMN IF NOT EXISTS event_id VARCHAR(100);
+CREATE INDEX IF NOT EXISTS idx_payment_logs_event_id ON public.payment_logs(event_id);
 
 -- ============================================================================
 -- 12. USUÁRIOS ADMINISTRADORES (admin_users)
