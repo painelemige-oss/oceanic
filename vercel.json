@@ -2,6 +2,11 @@
   "version": 2,
   "cleanUrls": false,
   "trailingSlash": false,
+  "functions": {
+    "api/*.js": {
+      "maxDuration": 60
+    }
+  },
   "rewrites": [
     { "source": "/", "destination": "/index.html" },
     { "source": "/passaporte-4-parques", "destination": "/passaporte-natal-4-parques.html" },

@@ -712,6 +712,9 @@
                             pedidoIdSupabase = res.orderId || null;
                             renderizarQrCode(res.pix.copyPaste, res.pix.qrCodeBase64);
                         } else {
+                            if (res && res.error) {
+                                console.warn('[NexoraPay]', res.code || result.status, res.error, res.requestId || '');
+                            }
                             // Fallback local (ex.: localhost PHP ou antes de configurar NEXORA_API_KEY na Vercel)
                             renderizarFallbackLocal();
                         }

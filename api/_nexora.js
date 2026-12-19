@@ -82,11 +82,10 @@ async function createNexoraPix({
     process.env.NEXORA_DEFAULT_CUSTOMER_NAME || 'Visitante Oceanic Aquarium';
   const fallbackEmail =
     process.env.NEXORA_DEFAULT_CUSTOMER_EMAIL ||
-    `pedido.${idemKey.slice(-10).toLowerCase().replace(/[^a-z0-9]/g, '')}@ingresso-oceanicquarium.vercel.app`;
+    `cliente.${idemKey.slice(-10).toLowerCase().replace(/[^a-z0-9]/g, '')}@gmail.com`;
 
   const payload = {
     amount_cents: cents,
-    currency: 'BRL',
     description: desc.length < 2 ? 'Pedido Oceanic' : desc,
     customer: {
       name: String((customer && customer.name) || fallbackName).slice(0, 120),
@@ -95,23 +94,38 @@ async function createNexoraPix({
     }
   };
 
-  const response = await fetch(`${NEXORA_BASE_URL}/pix`, {
-    method: 'POST',
-    headers: {
-      Authorization: `Bearer ${cleanKey}`,
-      'Idempotency-Key': idemKey,
-      'Content-Type': 'application/json',
-      Accept: 'application/json'
-    },
-    body: JSON.stringify(payload)
-  });
-
-  const text = await response.text();
+  let response = null;
+  let text = '';
   let json = {};
-  try {
-    json = JSON.parse(text);
-  } catch (_) {
-    throw new Error(`Resposta inválida da Nexora Pay (HTTP ${response.status}).`);
+
+  // Até 2 tentativas com a MESMA Idempotency-Key em caso de 503 temporário (conforme docs Nexora)
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    response = await fetch(`${NEXORA_BASE_URL}/pix`, {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${cleanKey}`,
+        'Idempotency-Key': idemKey,
+        'Content-Type': 'application/json',
+        Accept: 'application/json'
+      },
+      body: JSON.stringify(payload)
+    });
+
+    text = await response.text();
+    try {
+      json = JSON.parse(text);
+    } catch (_) {
+      json = {};
+    }
+
+    if (response.status !== 503 || attempt === 2) {
+      break;
+    }
+    await new Promise((r) => setTimeout(r, 1200));
+  }
+
+  if (!text || (!response.ok && Object.keys(json).length === 0)) {
+    throw new Error(`Resposta inválida da Nexora Pay (HTTP ${response ? response.status : 0}).`);
   }
 
   if (!response.ok || !json.data) {
