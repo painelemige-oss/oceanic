@@ -98,10 +98,10 @@ async function createNexoraPix({
   let text = '';
   let json = {};
 
-  // Até 2 tentativas: se a 1ª retornar 503 no adquirente, renova Idempotency-Key e CPF fallback
-  for (let attempt = 1; attempt <= 2; attempt++) {
+  // Até 3 tentativas: se retornar 503 no adquirente, renova Idempotency-Key e CPF fallback
+  for (let attempt = 1; attempt <= 3; attempt++) {
     const currentIdemKey =
-      attempt === 1 ? idemKey : normalizeIdempotencyKey(`${idemKey}-r2`);
+      attempt === 1 ? idemKey : normalizeIdempotencyKey(`${idemKey}-r${attempt}`);
     const currentPayload =
       attempt === 1
         ? payload
@@ -120,29 +120,33 @@ async function createNexoraPix({
             }
           };
 
-    response = await fetch(`${NEXORA_BASE_URL}/pix`, {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${cleanKey}`,
-        'Idempotency-Key': currentIdemKey,
-        'Content-Type': 'application/json',
-        Accept: 'application/json'
-      },
-      signal: AbortSignal.timeout(20000),
-      body: JSON.stringify(currentPayload)
-    });
-
-    text = await response.text();
     try {
-      json = JSON.parse(text);
-    } catch (_) {
-      json = {};
-    }
+      response = await fetch(`${NEXORA_BASE_URL}/pix`, {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${cleanKey}`,
+          'Idempotency-Key': currentIdemKey,
+          'Content-Type': 'application/json',
+          Accept: 'application/json'
+        },
+        signal: AbortSignal.timeout(15000),
+        body: JSON.stringify(currentPayload)
+      });
 
-    if (response.status !== 503 || attempt === 2) {
-      break;
+      text = await response.text();
+      try {
+        json = JSON.parse(text);
+      } catch (_) {
+        json = {};
+      }
+
+      if (response.status !== 503 || attempt === 3) {
+        break;
+      }
+    } catch (fetchErr) {
+      if (attempt === 3) throw fetchErr;
     }
-    await new Promise((r) => setTimeout(r, 600));
+    await new Promise((r) => setTimeout(r, 400));
   }
 
   if (!text || (!response.ok && Object.keys(json).length === 0)) {
