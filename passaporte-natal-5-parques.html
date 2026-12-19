@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html itemscope itemtype="http://schema.org/Product" lang="pt-br">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+    <meta name="format-detection" content="telephone=no" />
+
+    <meta name="description" content="PASSAPORTE DE NATAL 5 PARQUES - Prepare-se para viver momentos incríveis nos principais atrativos de Balneário Camboriú com mais de 65% de desconto!" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:type" content="product" />
+    <meta property="og:title" content="PASSAPORTE DE NATAL 5 PARQUES - Aquário de Camboriú" />
+
+    <title>PASSAPORTE DE NATAL 5 PARQUES - Aquário de Camboriú</title>
+    <link rel="icon" href="assets/images/favicon.svg" sizes="any" />
+
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans|Raleway" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Teko:wght@300..700&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap" />
+    <link rel="stylesheet" href="https://use.typekit.net/xbd8iek.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css" />
+
+    <!-- Bootstrap & jQuery UI -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="assets/css/jquery-ui.css" />
+
+    <!-- Oceanic Aquarium Custom Layout -->
+    <link rel="stylesheet" href="assets/css/layout.css" />
+
+    <style>
+        .ui-state-default,
+        .ui-widget-content .ui-state-default {
+            border: 1px solid #fff;
+            font-size: 11px;
+            border-radius: 5px;
+            font-weight: 600;
+            padding: 5px 5px 20px 2px;
+            display: flex;
+            justify-content: flex-end;
+            align-items: flex-end;
+            position: relative;
+            width: 100%;
+            min-width: 36px;
+        }
+
+        .dia-valor {
+            position: absolute;
+            font-size: 13px;
+            font-weight: 800;
+            text-align: center;
+            width: 100%;
+            bottom: 5px;
+            display: flex;
+            gap: 8px;
+            flex-direction: row;
+            justify-content: center;
+            pointer-events: none;
+        }
+
+        .dia-valor .moeda,
+        .dia-valor .valor {
+            padding: 0px !important;
+        }
+
+        .ui-datepicker-calendar td:not(.ui-datepicker-unselectable) {
+            position: relative;
+        }
+
+        .ui-datepicker-calendar th span {
+            text-transform: uppercase;
+        }
+
+        .ui-state-disabled {
+            opacity: 1 !important;
+        }
+
+        .ui-datepicker-inline {
+            padding: 10px;
+            width: 100%;
+            border-radius: 0px;
+        }
+
+        .ui-datepicker-header {
+            color: #000;
+            padding: 6px 15px;
+            border-radius: 20px;
+        }
+
+        .ui-widget-header {
+            border: none;
+            border-bottom: 0px;
+        }
+
+        .ui-datepicker .ui-datepicker-header {
+            border-radius: 0px;
+        }
+
+        .ui-state-hover,
+        .ui-widget-content .ui-state-hover,
+        .ui-widget-header .ui-state-hover,
+        .ui-state-focus,
+        .ui-widget-content .ui-state-focus,
+        .ui-widget-header .ui-state-focus,
+        .ui-button:hover,
+        .ui-button:focus {
+            border-radius: 5px;
+            transition: 0.2s;
+        }
+
+        .ui-state-highlight,
+        .ui-widget-content .ui-state-highlight,
+        .ui-widget-header .ui-state-highlight {
+            border-radius: 5px;
+        }
+
+        .ui-datepicker-unselectable span {
+            background: #888888 !important;
+            color: #fff !important;
+        }
+
+        #datepicker,
+        .select-horario {
+            margin-top: 15px;
+            margin-bottom: 10px;
+        }
+
+        .ui-datepicker-calendar thead {
+            font-size: 12px !important;
+        }
+
+        .ui-datepicker td span,
+        .ui-datepicker td a {
+            display: block;
+            padding: 0.5rem;
+            text-align: center;
+            text-decoration: none;
+        }
+
+        a.ui-state-default.ui-state-active {
+            border-radius: 5px;
+            position: relative;
+        }
+
+        a.ui-state-default.ui-state-active::before {
+            content: "";
+            position: absolute;
+            top: -1px;
+            left: -1px;
+            width: 15px;
+            height: 15px;
+            clip-path: polygon(0 0, 100% 0, 0 100%);
+        }
+
+        .ui-datepicker-calendar tbody tr td {
+            padding-left: 5px;
+            padding-right: 5px;
+        }
+
+        .calendario-legenda {
+            width: 100%;
+            border-radius: 0px 0px 5px 5px;
+            top: 5px;
+            padding: 10px;
+            margin-left: 0px;
+            border: 1px solid #c5c5c5;
+            border-top: 0px;
+            column-gap: 30px;
+            row-gap: 10px;
+        }
+
+        .calendario-legenda > div {
+            min-width: 125px;
+        }
+
+        .calendario-legenda div {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .calendario-legenda span {
+            font-weight: 600;
+            font-size: 13px;
+            color: #6b6b6b;
+            line-height: 15px;
+        }
+
+        .calendario-legenda .legenda-icon,
+        .calendario-legenda .legenda-icon-disponivel,
+        .calendario-legenda .legenda-icon-selecionado,
+        .calendario-legenda .legenda-icon-indisponivel {
+            border-radius: 30px;
+            padding: 2px 10px;
+            margin-right: 2px;
+            font-weight: bold;
+        }
+
+        .ui-icon-circle-triangle-e {
+            background-position: 0px 0px !important;
+            background-image: url("assets/images/arrow-right.svg") !important;
+            background-size: contain !important;
+        }
+
+        .ui-icon-circle-triangle-w {
+            background-position: 0px 0px !important;
+            background-image: url("assets/images/arrow-left.svg") !important;
+            background-size: contain !important;
+        }
+
+        @media (max-width: 768px) {
+            .ui-datepicker-inline,
+            .calendario-legenda {
+                width: 100%;
+            }
+
+            .ui-datepicker-calendar tbody tr td {
+                padding-left: 2px;
+                padding-right: 2px;
+            }
+
+            .ui-state-default,
+            .ui-widget-content .ui-state-default {
+                display: flex !important;
+                justify-content: center !important;
+                padding: 5px 0px 17px 0px !important;
+            }
+
+            .dia-valor {
+                display: flex;
+                gap: 2px !important;
+                right: 0px;
+            }
+
+            .dia-valor .valor,
+            .moeda {
+                font-size: 8px;
+                position: relative;
+                right: 0px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header Interno (Azul-Turquesa com Menu e Carrinho Laranja) -->
+    <header class="container-fluid paginas-menu-header-container">
+        <div class="container-fluid menu-container">
+            <div class="row menu-mobile">
+                <div>
+                    <input type="checkbox" id="overlay-input" />
+                    <label for="overlay-input" id="overlay-button" aria-label="Abrir menu"><span></span></label>
+                    <div id="overlay">
+                        <div class="overlay-backdrop" id="overlay-backdrop"></div>
+
+                        <nav class="overlay-panel">
+                            <label for="overlay-input" class="overlay-close" aria-label="Fechar menu">
+                                <span></span>
+                            </label>
+                            <ul class="menu">
+                                <li><a href="index.html">Home</a></li>
+                                <li><a href="index.html#ingressos">Ingressos</a></li>
+                                <li><a href="#minha-conta">Minha Conta</a></li>
+                                <li><a href="#meus-pedidos">Meus Pedidos</a></li>
+
+                                <li class="menu-divider"></li>
+                                <li class="menu-social">
+                                    <span>Siga nas redes</span>
+                                    <ul class="redes-sociais-st-topo">
+                                        <li>
+                                            <a href="https://www.facebook.com/oceanicaquariumoficial" target="_blank" rel="noopener" aria-label="Facebook">
+                                                <i class="fab fa-facebook-square"></i>
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="#" aria-label="Twitter">
+                                                <i class="fab fa-twitter"></i>
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="https://www.youtube.com/oceanicaquarium" target="_blank" rel="noopener" aria-label="YouTube">
+                                                <i class="fab fa-youtube"></i>
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="https://www.instagram.com/oceanicaquarium/" target="_blank" rel="noopener" aria-label="Instagram">
+                                                <i class="fab fa-instagram"></i>
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="https://api.whatsapp.com/send?phone=554733117000" target="_blank" rel="noopener" aria-label="WhatsApp">
+                                                <i class="fab fa-whatsapp" aria-hidden="true"></i>
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </li>
+                                <li class="menu-divider"></li>
+                                <li>
+                                    <div>
+                                        <a class="duvidas-frequentes-mob" href="#duvidas">
+                                            <i class="far fa-question-circle"></i> Dúvidas Frequentes
+                                        </a>
+                                    </div>
+                                </li>
+                            </ul>
+                        </nav>
+                    </div>
+                </div>
+
+                <div class="logo-mobile col">
+                    <a href="index.html" class="logo-mobile-container" aria-label="Oceanic Aquarium">
+                        <img src="assets/images/logo-principal.svg" alt="Oceanic Aquarium" class="img-fluid" />
+                    </a>
+                </div>
+
+                <div class="position-relative">
+                    <div class="container-carrinho">
+                        <span class="quantidade-carrinho js-quantidade-carrinho" style="display:none; position:absolute; top:-6px; right:-6px; background:#ec572e; color:#fff; border-radius:50%; width:18px; height:18px; font-size:11px; font-weight:700; align-items:center; justify-content:center;">0</span>
+                    </div>
+                    <a href="carrinho.html" class="float-right" aria-label="Carrinho">
+                        <img src="assets/images/carrinho-aquario-camboriu.svg" alt="Carrinho" class="img-fluid carrinho" />
+                    </a>
+                </div>
+            </div>
+
+            <!-- Menu Desktop -->
+            <div class="row menu-desktop">
+                <div class="col-4 align-self-center">
+                    <ul class="redes-sociais-st-topo">
+                        <li>
+                            <a href="https://www.facebook.com/oceanicaquariumoficial" class="rede-socias-icone-pers facebook-ico" target="_blank" rel="noopener" aria-label="Facebook">
+                                <i class="fab fa-facebook-square"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="rede-socias-icone-pers twitter-ico" aria-label="Twitter">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://www.youtube.com/oceanicaquarium" class="rede-socias-icone-pers youtube-ico" target="_blank" rel="noopener" aria-label="YouTube">
+                                <i class="fab fa-youtube"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://www.instagram.com/oceanicaquarium/" class="rede-socias-icone-pers instagram-ico" target="_blank" rel="noopener" aria-label="Instagram">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://api.whatsapp.com/send?phone=554733117000" class="rede-socias-icone-pers whatsapp-ico" target="_blank" rel="noopener" aria-label="WhatsApp">
+                                <i class="fab fa-whatsapp" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="col align-self-center"></div>
+                <div class="col-4 align-self-center">
+                    <div class="menu-desktop-right-container">
+                        <div>
+                            <a href="#duvidas" class="duvidas-menu-desktop-nma-container" aria-label="Dúvidas frequentes">
+                                <i class="far fa-question-circle"></i> Dúvidas Frequentes
+                            </a>
+                        </div>
+                        <a href="carrinho.html" aria-label="Acessar itens no carrinho">
+                            <div class="container-carrinho carrinho-container carrinho-container-nma">
+                                <img src="assets/images/carrinho-white.svg" alt="Carrinho" class="img-fluid carrinho" />
+                                <div>Carrinho</div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row menu-desktop menu-desktop-links">
+                <div class="col-5 align-self-center">
+                    <ul class="menu-principal-st desktop-menu-nma">
+                        <li class="menu-principal-st-itens-left home-item">
+                            <a href="index.html" aria-label="Página inicial (home)">Home</a>
+                        </li>
+                        <li class="menu-principal-st-itens-left ingresso-item">
+                            <a href="index.html#ingressos" aria-label="Área de Ingressos">Ingressos</a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="col align-self-center">
+                    <ul class="menu-principal-st">
+                        <li class="menu-principal-logotipo logo-novo-menu-aquario-container logo-menu-imerso-mar">
+                            <a href="index.html" aria-label="Oceanic Aquarium">
+                                <img src="assets/images/logo-secundario.png" alt="Oceanic Aquarium" class="img-fluid" />
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="col-5 align-self-center">
+                    <ul class="menu-principal-st desktop-menu-nma">
+                        <li class="menu-principal-st-itens-right pedidos-item">
+                            <a href="#meus-pedidos" aria-label="Meus Pedidos">Pedidos</a>
+                        </li>
+                        <li class="menu-principal-st-itens-right entrar-item">
+                            <a href="#minha-conta" aria-label="Entrar/Logar">Entrar</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <div class="conteudo-body">
+        <input type="hidden" id="idAtracao" value="342" />
+        <input type="hidden" id="isNaoUsaCalendario" value="False" />
+
+        <!-- Breadcrumb -->
+        <div class="container-fluid breadcrumb-st">
+            <div class="container">
+                <div class="row">
+                    <div class="col">
+                        <a href="index.html">Home</a> / <a href="#">Detalhe Produto</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Container Compra Produto -->
+        <div class="container-fluid p-4 p-sm-5 pt-2 produto-compra-container">
+            <div class="row justify-content-between" style="gap: 2rem;">
+
+                <!-- Coluna Esquerda (Descrição no Desktop) -->
+                <div id="carrossel-produtos-container" class="col-12 col-md-5 d-none d-md-block">
+                    <div class="product__description">
+                        <div class="product__description__title">
+                            <h3>Descrição</h3>
+                        </div>
+                        <p><span style="color: #ff6600;"><strong>NATAL&nbsp;– PASSAPORTE DA DIVERSÃO + SPACE ADVENTURE</strong></span></p>
+                        <p><span style="color: #000080;">Prepare-se para viver momentos incríveis nos principais atrativos de Balneário Camboriú com mais de 65% de desconto!</span></p>
+                        <p><span style="color: #000080;">Passaporte da Diversão + Space Adventure por</span> <span style="color: #ff6600;"><strong>apenas R$ 69,90</strong></span></p>
+                        <p><span style="color: #000080;">Ingresso válido por 12 meses.</span></p>
+                        <p><span style="color: #ff6600;"><strong>SÃO&nbsp;5 ATRATIVOS E MUITAS RECORDAÇÕES</strong></span></p>
+                        <p><span style="color: #000080;">Com um único ingresso você pode visitar: os pinguins, tubarões, axolotes, capivaras, lontras, jacarés, além de outras 170 espécies em 30 habitats do Oceanic Aquarium, embarcar numa aventura em realidade aumentada no Cinema 3D, triunfar pelos sete mares no Aventura Pirata, viajar no tempo com os veículos clássicos do Classic Car Show, visitar a história das expedições do homem à Lua no parque da NASA e curtir o Parque Aventura Jurássica com mais de 20 atrações para toda família.</span></p>
+                        <p><span style="color: #000080;"><strong>REGRAS</strong></span></p>
+                        <p><span style="color: #000080;">- Período da campanha: compras realizadas de 08/12/2026 a 31/12/2026, sujeitas à disponibilidade dos lotes promocionais e ao calendário operacional dos atrativos.</span></p>
+                        <p><span style="color: #000080;">-Promoção válida compra antecipada até 01 dia antes da data da visita&nbsp;exclusivamente em nossos canais oficiais (E-commerce, Trade, Pontos de Vendas Externos e Central de Vendas);</span></p>
+                        <p><span style="color: #000080;">- Campanha válida para cidadãos brasileiros, natos ou naturalizados. Na entrada, apresente documento oficial brasileiro de identificação com foto (RG, CIN, CNH, passaporte brasileiro, carteira de conselho profissional ou CTPS), aceito também em versão digital oficial.</span></p>
+                        <p><span style="color: #000080;">- Campanha não válida para meia-entrada e cortesias e não cumulativa com outros descontos, cupons ou promoções.</span></p>
+                        <p><span style="color: #000080;">- Validade: 12 meses, contados da data de visita selecionada no momento da compra.</span></p>
+                        <p><span style="color: #000080;">- Utilização: 1 entrada em cada atrativo (Oceanic Aquarium, Parque Aventura Jurássica, Aventura Pirata e Classic Car Show + Cinema 3D + Space Adventure). Não é necessário visitar todos no mesmo dia. O Cinema 3D fica dentro do Classic Car Show e deve ser utilizado na mesma visita.</span></p>
+                        <p><span style="color: #000080;">- Não incluídos: Pterolesa (tirolesa), Dino Minerador, Dino Escalada, DinoJipe, Dinomóvel, Arremessauro, simuladores, autoramas e demais atrações opcionais.</span></p>
+                        <p><span style="color: #000080;">- Em caso de uso indevido, divergência de cadastro ou falta do documento exigido, o benefício poderá ser cancelado no momento do acesso.</span></p>
+                        <p><span style="color: #000080;">- Os atrativos seguem calendário operacional próprio e podem passar por manutenções e alterações, divulgadas nos canais oficiais.</span></p>
+                        <p><span style="color: #000080;">-É possível o reagendamento, desde que ocorra dentro do período de validade, e seja solicitado com ao menos 1 dia de antecedência da data da visita. Assim como o cancelamento por desistência conforme descrito no CDC, será possível desde que solicitado dentro do prazo, sem utilização parcial, e que ocorra antes da data selecionada como "data da visita".</span></p>
+                        <p><span style="color: #000080;">Em caso de dúvidas, entre em contato com o canal oficial pelo WhatsApp: 47 3311 7000</span></p>
+
+                        <div id="mais-detalhes-accordion-desktop" class="maisdetalhes-accordion w-100 mt-2">
+                            <div class="card">
+                                <div class="card-header p-0" id="headingOneDesktop">
+                                    <button class="d-flex px-3 py-2 align-items-center justify-content-between btn btn-link collapsed" data-toggle="collapse" data-target="#collapseMaisDetalhesDesktop" aria-expanded="false" aria-controls="collapseMaisDetalhesDesktop">
+                                        <div class="heading d-flex align-items-center">
+                                            <h3 class="mb-0">Mais Detalhes</h3>
+                                        </div>
+                                        <div class="icon d-flex align-items-center justify-content-center">
+                                            <i class="fa" aria-hidden="true"></i>
+                                        </div>
+                                    </button>
+                                </div>
+                                <div id="collapseMaisDetalhesDesktop" class="collapse" aria-labelledby="headingOneDesktop" data-parent="#mais-detalhes-accordion-desktop">
+                                    <div class="card-body p-3 pt-md-3">
+                                        <span class="detalhes-vitrine">
+                                            <h2><font color="#00b4e6">INGRESSO ISENÇÃO RETIRADA NA BILHETERIA</font></h2>
+                                            <p><strong>* Crianças de 0 a 4 anos (não válido para grupos)</strong><br />
+                                                <em><font color="#c8d4e0">Obs: mediante a apresentação da identidade RG ou certidão de nascimento original.</font></em></p>
+                                            <p><strong>* Aniversariante APENAS do dia</strong><br />
+                                                <em><font color="#c8d4e0">Obs: mediante a apresentação de documento oficial com foto e acompanhado de 1 pagante inteira.</font></em></p>
+                                            <p><strong>* PCD e PNE (Pessoas com Necessidades Especiais)</strong><br />
+                                                <em><font color="#c8d4e0">Obs: Cartão de Benefício de Prestação Continuada da Assistência Social da Pessoa com Deficiência, laudo médico vigente atestando como PCD, ou documento emitido pelo Instituto Nacional do Seguro Social - INSS que ateste a aposentadoria de acordo com os critérios estabelecidos na Lei Complementar nº 142, de 8 de maio de 2013, acompanhada de documento oficial com foto.</font></em></p>
+                                            <p><strong>* Policiais Civis, Militares, penal. Bombeiros militar (não se aplica a voluntários ou civil), de Santa Catarina.</strong><br />
+                                                <em><font color="#c8d4e0">Obs: somente de Santa Catarina, mediante a apresentação da funcional com foto ou contracheque.</font></em></p>
+                                            <p><strong>* Guarda Municipal e Agente de Trânsito e profissional do SAMU.</strong><br />
+                                                <em><font color="#c8d4e0">Obs: somente de Balneário Camboriú, mediante a apresentação da funcional ou contracheque.</font></em></p>
+                                            <p><strong>Meia entrada:</strong> exclusiva para professores ativos com contracheque ou holerite, nos ingressos avulsos fora do valor promocional.</p>
+                                            <p><strong>A isenção não se estende ao cinema 3D.</strong></p>
+                                            <h2><font color="#00b4e6">HORÁRIOS DE FUNCIONAMENTO</font></h2>
+                                            <h3><font color="#00b4e6">OCEANIC AQUARIUM</font></h3>
+                                            <p><strong>ABERTO TODOS OS DIAS</strong><br />
+                                                Segunda a sexta: 09h às 18h (entrada até às 17h00)<br />
+                                                Sáb, dom e feriados: 09h às 19h (entrada até às 18h00)</p>
+                                            <p><em><font color="#c8d4e0">Sujeito à alterações, consulte antecipadamente.</font></em></p>
+                                            <h2><font color="#00b4e6">NOSSAS REDES SOCIAIS</font></h2>
+                                            <p>Instagram – <a href="https://instagram.com/oceanicaquarium" target="_blank" rel="noopener"><font color="#00b4e6">@oceanicaquarium</font></a></p>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Coluna Direita / Principal Mobile (Calendário + Seleção de Ingressos) -->
+                <div class="column col">
+                    <div class="column col">
+                        <div class="produto-info-nome">
+                            <h2>PASSAPORTE DE NATAL 5 PARQUES</h2>
+                            <hr class="m-1" />
+                            <h3>Siga as Etapas para Comprar seu Ingresso:</h3>
+                        </div>
+
+                        <div class="row justify-content-center flex-column justify-sm-start">
+                            <!-- Etapa 1: Calendário -->
+                            <div class="steps-container col-12 justify-content-center justify-content-md-start" style="display: block; opacity: 1;">
+                                <div class="product-single-steps-container">
+                                    <span translate="no" class="product-single-step-icon product-single-step-icon-agendamento" aria-label="Passo número 1">1</span>
+                                    <h4 class="product-single-steps">Selecione a Data da Visita</h4>
+                                </div>
+
+                                <div class="js-calendario-produto" translate="no" data-idAtracao="342"></div>
+
+                                <div class="row calendario-legenda">
+                                    <div class="legenda-disponivel">
+                                        <div class="legenda-icon-disponivel">L</div>
+                                        <span>Dias disponíveis</span>
+                                    </div>
+                                    <div>
+                                        <div class="legenda-icon-selecionado">L</div>
+                                        <span>Dia selecionado</span>
+                                    </div>
+                                    <div>
+                                        <div class="legenda-icon-indisponivel">L</div>
+                                        <span>Dias indisponíveis</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Etapa 2: Quantidade de Ingressos -->
+                            <div class="col" style="min-height: auto;" id="horario-342">
+                                <div class="steps-container" id="produtos" style="display: block; opacity: 1;">
+                                    <div class="product-single-steps-container justify-content-between">
+                                        <div class="step-and-message">
+                                            <span translate="no" class="product-single-step-icon product-single-step-icon-agendamento" aria-label="Passo número 2">2</span>
+                                            <h4 class="product-single-steps mb-0">Selecione a quantidade de ingressos</h4>
+                                        </div>
+
+                                        <div class="data-selecionada">
+                                            <span>Data selecionada:</span>
+                                            <strong class="js-data-selecionada"></strong>
+                                            <i class="far fa-calendar-alt"></i>
+                                        </div>
+                                    </div>
+
+                                    <div class="product-single-selecionar-quantidade">
+                                        <div class="js-produto-vitrine">
+                                            <!-- Renderizado dinamicamente conforme a data selecionada -->
+                                        </div>
+
+                                        <div class="mb-4 d-flex justify-content-center align-items-center cupom-aplicado" style="width:100%"></div>
+
+                                        <div class="col d-flex row justify-content-between pr-0">
+                                            <p class="valor-total-detalhes-produto">
+                                                Valor Total: &nbsp; <span translate="no" class="js-valor-total product-single-price">R$ 0,00</span>
+                                            </p>
+                                            <div>
+                                                <div class="btn-container-product ml-2">
+                                                    <button type="button" class="js-btn-adicionar-carrinho btn btn-primary">
+                                                        Adicionar ao Carrinho
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Descrição & Mais Detalhes no Mobile -->
+                    <div id="carrossel-produtos-mobile" class="d-block d-md-none mt-4">
+                        <div class="product__description">
+                            <div class="product__description__title">
+                                <h3>Descrição</h3>
+                            </div>
+                            <p><span style="color: #ff6600;"><strong>NATAL&nbsp;– PASSAPORTE DA DIVERSÃO + SPACE ADVENTURE</strong></span></p>
+                            <p><span style="color: #000080;">Prepare-se para viver momentos incríveis nos principais atrativos de Balneário Camboriú com mais de 65% de desconto!</span></p>
+                            <p><span style="color: #000080;">Passaporte da Diversão + Space Adventure por</span> <span style="color: #ff6600;"><strong>apenas R$ 69,90</strong></span></p>
+                            <p><span style="color: #000080;">Ingresso válido por 12 meses.</span></p>
+                            <p><span style="color: #ff6600;"><strong>SÃO&nbsp;5 ATRATIVOS E MUITAS RECORDAÇÕES</strong></span></p>
+                            <p><span style="color: #000080;">Com um único ingresso você pode visitar: os pinguins, tubarões, axolotes, capivaras, lontras, jacarés, além de outras 170 espécies em 30 habitats do Oceanic Aquarium, embarcar numa aventura em realidade aumentada no Cinema 3D, triunfar pelos sete mares no Aventura Pirata, viajar no tempo com os veículos clássicos do Classic Car Show, visitar a história das expedições do homem à Lua no parque da NASA e curtir o Parque Aventura Jurássica com mais de 20 atrações para toda família.</span></p>
+                            <p><span style="color: #000080;"><strong>REGRAS</strong></span></p>
+                            <p><span style="color: #000080;">- Período da campanha: compras realizadas de 08/12/2026 a 31/12/2026, sujeitas à disponibilidade dos lotes promocionais e ao calendário operacional dos atrativos.</span></p>
+                            <p><span style="color: #000080;">-Promoção válida compra antecipada até 01 dia antes da data da visita&nbsp;exclusivamente em nossos canais oficiais (E-commerce, Trade, Pontos de Vendas Externos e Central de Vendas);</span></p>
+                            <p><span style="color: #000080;">- Campanha válida para cidadãos brasileiros, natos ou naturalizados. Na entrada, apresente documento oficial brasileiro de identificação com foto (RG, CIN, CNH, passaporte brasileiro, carteira de conselho profissional ou CTPS), aceito também em versão digital oficial.</span></p>
+                            <p><span style="color: #000080;">- Campanha não válida para meia-entrada e cortesias e não cumulativa com outros descontos, cupons ou promoções.</span></p>
+                            <p><span style="color: #000080;">- Validade: 12 meses, contados da data de visita selecionada no momento da compra.</span></p>
+                            <p><span style="color: #000080;">- Utilização: 1 entrada em cada atrativo (Oceanic Aquarium, Parque Aventura Jurássica, Aventura Pirata e Classic Car Show + Cinema 3D + Space Adventure). Não é necessário visitar todos no mesmo dia. O Cinema 3D fica dentro do Classic Car Show e deve ser utilizado na mesma visita.</span></p>
+                            <p><span style="color: #000080;">- Não incluídos: Pterolesa (tirolesa), Dino Minerador, Dino Escalada, DinoJipe, Dinomóvel, Arremessauro, simuladores, autoramas e demais atrações opcionais.</span></p>
+                            <p><span style="color: #000080;">- Em caso de uso indevido, divergência de cadastro ou falta do documento exigido, o benefício poderá ser cancelado no momento do acesso.</span></p>
+                            <p><span style="color: #000080;">- Os atrativos seguem calendário operacional próprio e podem passar por manutenções e alterações, divulgadas nos canais oficiais.</span></p>
+                            <p><span style="color: #000080;">-É possível o reagendamento, desde que ocorra dentro do período de validade, e seja solicitado com ao menos 1 dia de antecedência da data da visita. Assim como o cancelamento por desistência conforme descrito no CDC, será possível desde que solicitado dentro do prazo, sem utilização parcial, e que ocorra antes da data selecionada como "data da visita".</span></p>
+                            <p><span style="color: #000080;">Em caso de dúvidas, entre em contato com o canal oficial pelo WhatsApp: 47 3311 7000</span></p>
+
+                            <div id="mais-detalhes-accordion" class="maisdetalhes-accordion w-100 mt-2">
+                                <div class="card">
+                                    <div class="card-header p-0" id="headingOne">
+                                        <button class="d-flex px-3 py-2 align-items-center justify-content-between btn btn-link collapsed" data-toggle="collapse" data-target="#collapseMaisDetalhes" aria-expanded="false" aria-controls="collapseMaisDetalhes">
+                                            <div class="heading d-flex align-items-center">
+                                                <h3 class="mb-0">Mais Detalhes</h3>
+                                            </div>
+                                            <div class="icon d-flex align-items-center justify-content-center">
+                                                <i class="fa" aria-hidden="true"></i>
+                                            </div>
+                                        </button>
+                                    </div>
+                                    <div id="collapseMaisDetalhes" class="collapse" aria-labelledby="headingOne" data-parent="#mais-detalhes-accordion">
+                                        <div class="card-body p-3 pt-md-3">
+                                            <span class="detalhes-vitrine">
+                                                <h2><font color="#00b4e6">INGRESSO ISENÇÃO RETIRADA NA BILHETERIA</font></h2>
+                                                <p><strong>* Crianças de 0 a 4 anos (não válido para grupos)</strong><br />
+                                                    <em><font color="#c8d4e0">Obs: mediante a apresentação da identidade RG ou certidão de nascimento original.</font></em></p>
+                                                <p><strong>* Aniversariante APENAS do dia</strong><br />
+                                                    <em><font color="#c8d4e0">Obs: mediante a apresentação de documento oficial com foto e acompanhado de 1 pagante inteira.</font></em></p>
+                                                <p><strong>* PCD e PNE (Pessoas com Necessidades Especiais)</strong><br />
+                                                    <em><font color="#c8d4e0">Obs: Cartão de Benefício de Prestação Continuada da Assistência Social da Pessoa com Deficiência, laudo médico vigente atestando como PCD, ou documento emitido pelo Instituto Nacional do Seguro Social - INSS que ateste a aposentadoria de acordo com os critérios estabelecidos na Lei Complementar nº 142, de 8 de maio de 2013, acompanhada de documento oficial com foto.</font></em></p>
+                                                <p><strong>* Policiais Civis, Militares, penal. Bombeiros militar (não se aplica a voluntários ou civil), de Santa Catarina.</strong><br />
+                                                    <em><font color="#c8d4e0">Obs: somente de Santa Catarina, mediante a apresentação da funcional com foto ou contracheque.</font></em></p>
+                                                <p><strong>* Guarda Municipal e Agente de Trânsito e profissional do SAMU.</strong><br />
+                                                    <em><font color="#c8d4e0">Obs: somente de Balneário Camboriú, mediante a apresentação da funcional ou contracheque.</font></em></p>
+                                                <p><strong>Meia entrada:</strong> exclusiva para professores ativos com contracheque ou holerite, nos ingressos avulsos fora do valor promocional.</p>
+                                                <p><strong>A isenção não se estende ao cinema 3D.</strong></p>
+                                                <h2><font color="#00b4e6">HORÁRIOS DE FUNCIONAMENTO</font></h2>
+                                                <h3><font color="#00b4e6">OCEANIC AQUARIUM</font></h3>
+                                                <p><strong>ABERTO TODOS OS DIAS</strong><br />
+                                                    Segunda a sexta: 09h às 18h (entrada até às 17h00)<br />
+                                                    Sáb, dom e feriados: 09h às 19h (entrada até às 18h00)</p>
+                                                <p><em><font color="#c8d4e0">Sujeito à alterações, consulte antecipadamente.</font></em></p>
+                                                <h2><font color="#00b4e6">NOSSAS REDES SOCIAIS</font></h2>
+                                                <p>Instagram – <a href="https://instagram.com/oceanicaquarium" target="_blank" rel="noopener"><font color="#00b4e6">@oceanicaquarium</font></a></p>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Alerta Simples -->
+    <div class="modal fade" tabindex="-1" role="dialog" id="modalAlertaSimples">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Aviso</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Fechar">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <p class="js-body mb-0"></p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">OK</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Rodapé -->
+    <footer class="container-fluid primarybg">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 col-md">
+                    <img src="assets/images/logo-secundario.png" width="150" style="object-fit: contain;" alt="Oceanic Aquarium" class="logo-footer" />
+                    <ul>
+                        <li class="dados-de-contato">
+                            <div class="dados-de-contato-icone-container">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div>
+                                <a aria-label="Telefone de contato" href="tel:+554733117000">Contato: (47) 3311-7000</a>
+                            </div>
+                        </li>
+
+                        <li class="dados-de-contato">
+                            <div class="dados-de-contato-icone-container">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <a aria-label="E-mail de contato" href="mailto:falecom@grupooceanic.com.br">
+                                    falecom@grupooceanic.com.br
+                                </a>
+                            </div>
+                        </li>
+
+                        <li class="dados-de-contato">
+                            <div class="dados-de-contato-icone-container">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <a aria-label="Localização" href="https://maps.google.com/?q=Rua+4000,+133+Barra+Sul+Centro,+Balneário+Camboriú+SC,+88330-180" target="_blank" rel="noopener">
+                                Rua 4000, 133 Barra Sul Centro, Balneário Camboriú SC, 88330-180
+                            </a>
+                        </li>
+
+                        <li class="dados-de-contato">
+                            <div class="dados-de-contato-icone-container">
+                                <i class="fas fa-globe"></i>
+                            </div>
+                            <a aria-label="Site institucional" href="https://www.oceanicaquarium.com.br/" target="_blank" rel="noopener">
+                                www.oceanicaquarium.com.br
+                            </a>
+                        </li>
+
+                        <li class="dados-de-contato">
+                            <div class="dados-de-contato-icone-container">
+                                <i class="fab fa-whatsapp"></i>
+                            </div>
+                            <a href="https://api.whatsapp.com/send?phone=554733117000" target="_blank" rel="noopener" aria-label="WhatsApp de contato">
+                                +55 (47) 3311-7000
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="row rodape-centralizado">
+                    <div class="col-12 col-md">
+                        <h3 class="text-white orange-text">Institucional</h3>
+                        <ul>
+                            <li><a href="#quem-somos">Quem somos</a></li>
+                            <li><a href="#termos-de-uso">Termos de uso</a></li>
+                            <li><a href="#politica-de-privacidade">Política de Privacidade</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md">
+                    <h3 class="text-white orange-text">Siga nas Redes</h3>
+                    <ul class="redes-sociais-st">
+                        <li>
+                            <a href="https://www.facebook.com/oceanicaquariumoficial" target="_blank" rel="noopener" aria-label="Facebook">
+                                <i class="fab fa-facebook-square"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" aria-label="Twitter">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://www.youtube.com/oceanicaquarium" target="_blank" rel="noopener" aria-label="YouTube">
+                                <i class="fab fa-youtube"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://www.instagram.com/oceanicaquarium/" target="_blank" rel="noopener" aria-label="Instagram">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                        </li>
+                    </ul>
+
+                    <h3 class="text-white orange-text">Formas de Pagamento</h3>
+                    <ul class="pagamento-st">
+                        <li><img src="assets/payments/mastercard-logo.png" alt="Mastercard" /></li>
+                        <li><img src="assets/payments/visa-logo.png" alt="Visa" /></li>
+                        <li><img src="assets/payments/elo-logo.png" alt="Elo" /></li>
+                        <li><img src="assets/payments/diners-logo.png" alt="Diners Club" /></li>
+                        <li><img src="assets/payments/amex-logo.png" alt="American Express" /></li>
+                        <li><img src="assets/payments/hipercard-logo.png" alt="Hipercard" /></li>
+                        <li><img src="assets/payments/pix-logo-fundo-branco.png" alt="Pix" /></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="copyright-pwi">
+            <div>
+                Copyright © 2026 Aquário de Camboriú - OCEANIC ATRATIVOS TURIST. S/A 31.071.677/0001-44 - Todos os direitos reservados. <br />Desenvolvido por
+                <a href="https://www.pwi.com.br/" target="_blank" rel="noopener">PWI</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" crossorigin="anonymous"></script>
+    <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.3/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/js/bootstrap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+
+    <script>
+        (function () {
+            // Controle do menu mobile lateral (#overlay)
+            var overlayInput = document.getElementById('overlay-input');
+            var overlayBackdrop = document.getElementById('overlay-backdrop');
+
+            function syncBodyScroll() {
+                if (!overlayInput) return;
+                document.body.classList.toggle('stop-scrolling', overlayInput.checked);
+            }
+
+            if (overlayInput) {
+                overlayInput.addEventListener('change', syncBodyScroll);
+            }
+
+            if (overlayBackdrop && overlayInput) {
+                overlayBackdrop.addEventListener('click', function () {
+                    overlayInput.checked = false;
+                    syncBodyScroll();
+                });
+            }
+
+            // Formatação de moeda BRL
+            var formatBRL = new Intl.NumberFormat('pt-BR', {
+                style: 'currency',
+                currency: 'BRL'
+            });
+
+            function pad2(n) {
+                return String(n).padStart(2, '0');
+            }
+
+            function formatDateBR(date) {
+                return pad2(date.getDate()) + '/' + pad2(date.getMonth() + 1) + '/' + date.getFullYear();
+            }
+
+            function startOfDay(date) {
+                return new Date(date.getFullYear(), date.getMonth(), date.getDate());
+            }
+
+            // Localização pt-BR do jQuery UI Datepicker
+            $.datepicker.regional['pt-BR'] = {
+                closeText: 'Fechar',
+                prevText: '<',
+                nextText: '>',
+                currentText: 'Hoje',
+                monthNames: ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho',
+                    'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'],
+                monthNamesShort: ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun',
+                    'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'],
+                dayNames: ['Domingo', 'Segunda-feira', 'Terça-feira', 'Quarta-feira', 'Quinta-feira', 'Sexta-feira', 'Sábado'],
+                dayNamesShort: ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'],
+                dayNamesMin: ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'],
+                weekHeader: 'Sm',
+                dateFormat: 'dd/mm/yy',
+                firstDay: 0,
+                isRTL: false,
+                showMonthAfterYear: false,
+                yearSuffix: ''
+            };
+            $.datepicker.setDefaults($.datepicker.regional['pt-BR']);
+
+            var hoje = startOfDay(new Date());
+            var dataMax = new Date(hoje.getFullYear() + 1, hoje.getMonth(), hoje.getDate());
+
+            var TICKETS_DISPONIVEIS = [
+                {
+                    id: 'ON0859',
+                    nome: 'PASSAPORTE DA DIVERSÃO 5 PARQUES - NATAL',
+                    preco: 69.90,
+                    limite: 25
+                },
+                {
+                    id: 'ON0860',
+                    nome: 'PASSAPORTE DA DIVERSÃO 5 PARQUES - PÚBLICO NÃO ELEGÍVEL À CAMPANHA',
+                    preco: 199.90,
+                    limite: 25
+                }
+            ];
+
+            function renderizarIngressosParaData(selectedDate) {
+                var diaSel = startOfDay(selectedDate);
+                var lista = TICKETS_DISPONIVEIS;
+                var qtdsAtuais = {};
+                $('.js-produto-vitrine .js-produto').each(function () {
+                    var id = $(this).attr('data-id');
+                    var q = parseInt($(this).find('.js-quantidade').val(), 10) || 0;
+                    if (id && q > 0) qtdsAtuais[id] = q;
+                });
+
+                var html = lista.map(function (item, index) {
+                    var precoFormatado = item.preco.toFixed(2).replace('.', ',');
+                    var qtdInicial = qtdsAtuais[item.id] || 0;
+                    return (
+                        '<div class="js-produto product-single-selecionar-quantidade-item card-sem-imagem" ' +
+                        'style="animation-delay: ' + (index * 0.1) + 's;" ' +
+                        'data-limiteMaximoVenda="' + item.limite + '" ' +
+                        'data-id="' + item.id + '" ' +
+                        'data-preco="' + item.preco.toFixed(2) + '" ' +
+                        'data-nome="' + item.nome + '" ' +
+                        'data-atracaoNome="PASSAPORTE DE NATAL 5 PARQUES">' +
+                            '<input type="hidden" class="js-quantidade" value="' + qtdInicial + '" />' +
+                            '<div class="product-single-selecionar-quantidade-item-spec">' +
+                                '<div translate="no" class="dv-link-modal">' +
+                                    '<h4>' + item.nome + '</h4>' +
+                                '</div>' +
+                                '<div class="product-price-container">' +
+                                    '<p translate="no" class="product-single-selecionar-quantidade-item-preco" style="margin-right: 10px;">' +
+                                        'Valor unitário: R$ ' + precoFormatado +
+                                    '</p>' +
+                                '</div>' +
+                            '</div>' +
+                            '<div class="product-single-selecionar-quantidade-container" style="margin-top: 10px;">' +
+                                '<button type="button" aria-label="menos" class="js-menos btn btn-selecionar-quantidade">-</button>' +
+                                '<p translate="no" class="js-valor product-single-quantidade">' + qtdInicial + '</p>' +
+                                '<button type="button" aria-label="mais" class="js-mais btn btn-selecionar-quantidade">+</button>' +
+                            '</div>' +
+                        '</div>'
+                    );
+                }).join('');
+
+                $('.js-produto-vitrine').html(html);
+                $('.js-data-selecionada').text(formatDateBR(diaSel));
+                atualizarValorTotal();
+            }
+
+            function atualizarValorTotal() {
+                var total = 0;
+                $('.js-produto-vitrine .js-produto').each(function () {
+                    var $prod = $(this);
+                    var qtd = parseInt($prod.find('.js-quantidade').val(), 10) || 0;
+                    var preco = parseFloat($prod.attr('data-preco')) || 0;
+                    total += qtd * preco;
+                });
+                $('.js-valor-total').text(formatBRL.format(total));
+            }
+
+            function atualizarBadgeCarrinho() {
+                try {
+                    var itens = JSON.parse(localStorage.getItem('oceanic_cart') || '[]');
+                    var totalQtd = itens.reduce(function (acc, i) { return acc + (i.quantidade || 0); }, 0);
+                    var $badge = $('.js-quantidade-carrinho');
+                    if (totalQtd > 0) {
+                        $badge.text(totalQtd).css('display', 'flex');
+                    } else {
+                        $badge.hide();
+                    }
+                } catch (e) {}
+            }
+
+            function exibirAlerta(msg) {
+                var $modal = $('#modalAlertaSimples');
+                $modal.find('.js-body').text(msg);
+                $modal.modal('show');
+            }
+
+            $(function () {
+                var $cal = $('.js-calendario-produto');
+
+                $cal.datepicker({
+                    changeMonth: false,
+                    changeYear: false,
+                    minDate: hoje,
+                    maxDate: dataMax,
+                    defaultDate: hoje,
+                    showButtonPanel: false,
+                    showOtherMonths: false,
+                    nextText: '>',
+                    prevText: '<',
+                    beforeShowDay: function (date) {
+                        var d = startOfDay(date);
+                        if (d.getTime() < hoje.getTime()) {
+                            return [false, ''];
+                        }
+                        return [true, 'js-dia-liberado'];
+                    },
+                    onSelect: function (dateText) {
+                        var partes = dateText.split('/');
+                        var dt = new Date(parseInt(partes[2], 10), parseInt(partes[1], 10) - 1, parseInt(partes[0], 10));
+                        renderizarIngressosParaData(dt);
+                    }
+                });
+
+                $cal.datepicker('setDate', hoje);
+                renderizarIngressosParaData(hoje);
+                atualizarBadgeCarrinho();
+
+                // Eventos dos botões + e -
+                $('.js-produto-vitrine')
+                    .on('click', '.js-menos', function () {
+                        var $prod = $(this).closest('.js-produto');
+                        var $input = $prod.find('.js-quantidade');
+                        var $label = $prod.find('.js-valor');
+                        var novaQtd = Math.max((parseInt($input.val(), 10) || 0) - 1, 0);
+                        $input.val(novaQtd);
+                        $label.text(novaQtd);
+                        atualizarValorTotal();
+                    })
+                    .on('click', '.js-mais', function () {
+                        var $prod = $(this).closest('.js-produto');
+                        var $input = $prod.find('.js-quantidade');
+                        var $label = $prod.find('.js-valor');
+                        var limite = parseInt($prod.attr('data-limiteMaximoVenda'), 10) || 25;
+                        var atual = parseInt($input.val(), 10) || 0;
+
+                        if (atual + 1 > limite) {
+                            exibirAlerta('A quantidade máxima de compra para esse produto é de ' + limite + ' unidades por dia.');
+                            return;
+                        }
+
+                        var novaQtd = atual + 1;
+                        $input.val(novaQtd);
+                        $label.text(novaQtd);
+                        atualizarValorTotal();
+                    });
+
+                // Botão Adicionar ao Carrinho
+                $('.js-btn-adicionar-carrinho').on('click', function () {
+                    var selecionados = [];
+                    var dataVisita = $('.js-data-selecionada').text();
+
+                    $('.js-produto-vitrine .js-produto').each(function () {
+                        var $prod = $(this);
+                        var qtd = parseInt($prod.find('.js-quantidade').val(), 10) || 0;
+                        if (qtd > 0) {
+                            selecionados.push({
+                                id: $prod.attr('data-id'),
+                                nome: $prod.attr('data-nome'),
+                                atracao: $prod.attr('data-atracaoNome'),
+                                preco: parseFloat($prod.attr('data-preco')),
+                                quantidade: qtd,
+                                dataVisita: dataVisita
+                            });
+                        }
+                    });
+
+                    if (selecionados.length === 0) {
+                        var $primeiro = $('.js-produto-vitrine .js-produto').first();
+                        if ($primeiro.length) {
+                            selecionados.push({
+                                id: $primeiro.attr('data-id'),
+                                nome: $primeiro.attr('data-nome'),
+                                atracao: $primeiro.attr('data-atracaoNome'),
+                                preco: parseFloat($primeiro.attr('data-preco')),
+                                quantidade: 1,
+                                dataVisita: dataVisita
+                            });
+                        }
+                    }
+
+                    try {
+                        var carrinhoAtual = JSON.parse(localStorage.getItem('oceanic_cart') || '[]');
+                        carrinhoAtual = carrinhoAtual.concat(selecionados);
+                        localStorage.setItem('oceanic_cart', JSON.stringify(carrinhoAtual));
+                    } catch (e) {}
+
+                    $('.js-produto-vitrine .js-quantidade').val('0');
+                    $('.js-produto-vitrine .js-valor').text('0');
+                    atualizarValorTotal();
+                    atualizarBadgeCarrinho();
+
+                    window.location.href = 'carrinho.html';
+                });
+            });
+        })();
+    </script>
+</body>
+
+</html>

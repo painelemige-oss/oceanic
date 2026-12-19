@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html itemscope itemtype="http://schema.org/Product" lang="pt-br">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+    <meta name="format-detection" content="telephone=no" />
+
+    <meta name="description" content="COMPRE AGORA: O maior Aquário do Sul do Brasil, com mais de 140 espécies de todo o mundo. Veja de perto os tubarões, pinguins, lontras e muito mais!" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Vitrine de produtos - Aquário de Camboriú" />
+
+    <title>Vitrine de produtos - Aquário de Camboriú</title>
+    <link rel="icon" href="assets/images/favicon.svg" sizes="any" />
+
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans|Raleway" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Teko:wght@300..700&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap" />
+    <link rel="stylesheet" href="https://use.typekit.net/xbd8iek.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+    <!-- Framework & Carousel Styles -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="assets/css/splide.min.css" />
+    <link rel="stylesheet" href="assets/css/splide-default.min.css" />
+
+    <!-- Oceanic Aquarium Custom Layout -->
+    <link rel="stylesheet" href="assets/css/layout.css" />
+</head>
+
+<body>
+    <!-- Header (Mobile & Desktop) -->
+    <header class="container-fluid header-home">
+        <div class="container-fluid menu-container">
+            <div class="container ep-container">
+                <div class="row menu-mobile menu-mobile-home">
+                    <div>
+                        <input type="checkbox" id="overlay-input" />
+                        <label for="overlay-input" id="overlay-button" aria-label="Abrir menu"><span></span></label>
+                        <div id="overlay">
+                            <div class="overlay-backdrop" id="overlay-backdrop"></div>
+
+                            <nav class="overlay-panel">
+                                <label for="overlay-input" class="overlay-close" aria-label="Fechar menu">
+                                    <span></span>
+                                </label>
+                                <ul class="menu">
+                                    <li><a href="#">Home</a></li>
+                                    <li><a href="#ingressos" class="js-close-drawer">Ingressos</a></li>
+                                    <li><a href="#minha-conta">Minha Conta</a></li>
+                                    <li><a href="#meus-pedidos">Meus Pedidos</a></li>
+                                    <li><a href="#reagendamento" class="js-close-drawer">Reagendamento</a></li>
+                                    <li class="menu-divider"></li>
+                                    <li class="menu-social">
+                                        <span>Siga nas redes</span>
+                                        <ul class="redes-sociais-st-topo">
+                                            <li>
+                                                <a href="https://www.facebook.com/oceanicaquariumoficial" target="_blank" rel="noopener" aria-label="Facebook">
+                                                    <i class="fab fa-facebook-square"></i>
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <a href="#" aria-label="Twitter">
+                                                    <i class="fab fa-twitter"></i>
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <a href="https://www.youtube.com/oceanicaquarium" target="_blank" rel="noopener" aria-label="YouTube">
+                                                    <i class="fab fa-youtube"></i>
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <a href="https://www.instagram.com/oceanicaquarium/" target="_blank" rel="noopener" aria-label="Instagram">
+                                                    <i class="fab fa-instagram"></i>
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <a href="https://api.whatsapp.com/send?phone=554733117000" target="_blank" rel="noopener" aria-label="WhatsApp">
+                                                    <i class="fab fa-whatsapp" aria-hidden="true"></i>
+                                                </a>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                    <li class="menu-divider"></li>
+                                    <li>
+                                        <div>
+                                            <a class="duvidas-frequentes-mob" href="#duvidas">
+                                                <i class="far fa-question-circle"></i> Dúvidas Frequentes
+                                            </a>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </nav>
+                        </div>
+                    </div>
+
+                    <div class="logo-mobile col">
+                        <a href="#" class="logo-mobile-container" aria-label="Oceanic Aquarium">
+                            <img src="assets/images/logo-principal.svg" alt="Oceanic Aquarium" class="img-fluid" />
+                        </a>
+                    </div>
+
+                    <div class="position-relative">
+                        <div class="container-carrinho">
+                            <span class="quantidade-carrinho js-quantidade-carrinho" style="display:none; position:absolute; top:-6px; right:-6px; background:#ec572e; color:#fff; border-radius:50%; width:18px; height:18px; font-size:11px; font-weight:700; align-items:center; justify-content:center;">0</span>
+                        </div>
+                        <a href="carrinho.html" class="float-right" aria-label="Carrinho">
+                            <img src="assets/images/carrinho-white.svg" alt="Carrinho" class="img-fluid carrinho" />
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Menu Desktop -->
+            <div id="menu-desktop-home">
+                <div class="row menu-desktop">
+                    <div class="col-4 align-self-center">
+                        <ul class="redes-sociais-st-topo">
+                            <li>
+                                <a href="https://www.facebook.com/oceanicaquariumoficial" class="rede-socias-icone-pers facebook-ico" target="_blank" rel="noopener" aria-label="Facebook">
+                                    <i class="fab fa-facebook-square"></i>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#" class="rede-socias-icone-pers twitter-ico" aria-label="Twitter">
+                                    <i class="fab fa-twitter"></i>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="https://www.youtube.com/oceanicaquarium" class="rede-socias-icone-pers youtube-ico" target="_blank" rel="noopener" aria-label="YouTube">
+                                    <i class="fab fa-youtube"></i>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="https://www.instagram.com/oceanicaquarium/" class="rede-socias-icone-pers instagram-ico" target="_blank" rel="noopener" aria-label="Instagram">
+                                    <i class="fab fa-instagram"></i>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="https://api.whatsapp.com/send?phone=554733117000" class="rede-socias-icone-pers whatsapp-ico" target="_blank" rel="noopener" aria-label="WhatsApp">
+                                    <i class="fab fa-whatsapp" aria-hidden="true"></i>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="col align-self-center"></div>
+                    <div class="col-4 align-self-center">
+                        <div class="menu-desktop-right-container">
+                            <div>
+                                <a href="#duvidas" class="duvidas-menu-desktop-nma-container" aria-label="Dúvidas frequentes">
+                                    <i class="far fa-question-circle"></i> Dúvidas Frequentes
+                                </a>
+                            </div>
+                            <a href="carrinho.html" aria-label="Acessar itens no carrinho">
+                                <div class="container-carrinho carrinho-container carrinho-container-nma">
+                                    <img src="assets/images/carrinho-white.svg" alt="Carrinho" class="img-fluid carrinho" />
+                                    <div>Carrinho</div>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row menu-desktop menu-desktop-links">
+                    <div class="col-5 align-self-center">
+                        <ul class="menu-principal-st desktop-menu-nma">
+                            <li class="menu-principal-st-itens-left home-item">
+                                <a href="#" aria-label="Página inicial (home)">Home</a>
+                            </li>
+                            <li class="menu-principal-st-itens-left ingresso-item">
+                                <a href="#ingressos" aria-label="Área de Ingressos">Ingressos</a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="col align-self-center">
+                        <ul class="menu-principal-st">
+                            <li class="menu-principal-logotipo logo-novo-menu-aquario-container logo-menu-imerso-mar">
+                                <a href="#" aria-label="Oceanic Aquarium">
+                                    <img src="assets/images/logo-secundario.png" alt="Oceanic Aquarium" class="img-fluid" />
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="col-5 align-self-center">
+                        <ul class="menu-principal-st desktop-menu-nma">
+                            <li class="menu-principal-st-itens-right pedidos-item">
+                                <a href="#meus-pedidos" aria-label="Meus Pedidos">Pedidos</a>
+                            </li>
+                            <li class="menu-principal-st-itens-right entrar-item">
+                                <a href="#minha-conta" aria-label="Entrar/Logar">Entrar</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Banner Carousel -->
+    <div style="position: relative">
+        <!-- Desktop Hero Slider -->
+        <div class="splide d-none d-md-block splide-home" id="splide" style="height: calc(100vh - 90px);">
+            <div class="splide__track">
+                <ul class="splide__list videoMobile" style="height: calc(100vh - 90px);">
+                    <li class="splide__slide" style="isolation: isolate;" aria-label="Passaporte da Diversão VIP Natal - Compre 2 Visite 5">
+                        <a href="passaporte-natal-5-parques.html" style="width:100%; height:100%; display:block;">
+                            <div class="home-text-container-slider videoMobile" style="height: calc(100vh - 90px);"></div>
+                        </a>
+                        <picture style="position: absolute; inset: 0; z-index: -1; pointer-events: none;">
+                            <source media="(max-width: 767.98px)" srcset="assets/banners/banner-1-mobile.png?v=10" />
+                            <img class="splide_imagem_banner" style="width: 100%; height: 100%; object-fit: cover;" src="assets/banners/banner-1-desktop.png?v=10" alt="Passaporte da Diversão VIP Natal - Compre 2 Visite 5 + Space Adventure" />
+                        </picture>
+                    </li>
+
+                    <li class="splide__slide" style="isolation: isolate;" aria-label="Passaporte da Diversão VIP Natal - Compre 2 Visite 4">
+                        <a href="passaporte-natal-4-parques.html" style="width:100%; height:100%; display:block;">
+                            <div class="home-text-container-slider videoMobile" style="height: calc(100vh - 90px);"></div>
+                        </a>
+                        <picture style="position: absolute; inset: 0; z-index: -1; pointer-events: none;">
+                            <source media="(max-width: 767.98px)" srcset="assets/banners/banner-2-mobile.png?v=10" />
+                            <img class="splide_imagem_banner" style="width: 100%; height: 100%; object-fit: cover;" src="assets/banners/banner-2-desktop.png?v=10" alt="Passaporte da Diversão VIP Natal - Compre 2 Visite 4" />
+                        </picture>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Mobile Hero Slider -->
+        <div class="splide d-block d-md-none" id="splideMobile" style="height: calc(100vh - 50px);">
+            <div class="splide__track">
+                <ul class="splide__list videoMobile" style="height: calc(100vh - 50px);">
+                    <li class="splide__slide" style="isolation: isolate;" aria-label="Passaporte da Diversão VIP Natal - Compre 2 Visite 5">
+                        <a href="passaporte-natal-5-parques.html" style="width:100%; height:100%; display:block;">
+                            <div class="home-text-container-slider videoMobile" style="height: calc(100vh - 50px);"></div>
+                        </a>
+                        <picture style="position: absolute; inset: 0; z-index: -1; pointer-events: none;">
+                            <source media="(max-width: 767.98px)" srcset="assets/banners/banner-1-mobile.png?v=10" />
+                            <img class="splide_imagem_banner" style="width: 100%; height: 100%; object-fit: cover;" src="assets/banners/banner-1-desktop.png?v=10" alt="Passaporte da Diversão VIP Natal - Compre 2 Visite 5 + Space Adventure" />
+                        </picture>
+                    </li>
+
+                    <li class="splide__slide" style="isolation: isolate;" aria-label="Passaporte da Diversão VIP Natal - Compre 2 Visite 4">
+                        <a href="passaporte-natal-4-parques.html" style="width:100%; height:100%; display:block;">
+                            <div class="home-text-container-slider videoMobile" style="height: calc(100vh - 50px);"></div>
+                        </a>
+                        <picture style="position: absolute; inset: 0; z-index: -1; pointer-events: none;">
+                            <source media="(max-width: 767.98px)" srcset="assets/banners/banner-2-mobile.png?v=10" />
+                            <img class="splide_imagem_banner" style="width: 100%; height: 100%; object-fit: cover;" src="assets/banners/banner-2-desktop.png?v=10" alt="Passaporte da Diversão VIP Natal - Compre 2 Visite 4" />
+                        </picture>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Vitrine de Produtos -->
+    <div class="conteudo-body" id="ingressos">
+        <div class="container-home-wrapper">
+            <div class="container-produtos">
+                <div class="container-fluid produtos-em-destaque-wrapper">
+                    <div class="container produtos-em-destaque">
+                        <div class="row row-destaque-aqsp">
+
+                            <!-- Card 1: Passaporte Natal Compre 2 Visite 4 (Apenas R$ 59,90) -->
+                            <div class="col-12 col-sm-6 col-md-4 col-lg-3 produto-em-destaque" id="passaporte-4-parques">
+                                <div>
+                                    <a href="passaporte-natal-4-parques.html" data-slug="passaporte-natal-dez26" class="produto-em-destaque-container">
+                                        <img src="assets/cards/card-1-passaporte-4-parques.png?v=10" class="img-fluid" alt="Passaporte da Diversão VIP Natal - Compre 2 Visite 4 - Apenas R$ 59,90" aria-label="Vitrine de produtos: PASSAPORTE DE NATAL 4 PARQUES" />
+                                    </a>
+                                </div>
+                            </div>
+
+                            <!-- Card 2: Passaporte Natal Compre 2 Visite 5 + Space Adventure (Apenas R$ 69,90) -->
+                            <div class="col-12 col-sm-6 col-md-4 col-lg-3 produto-em-destaque" id="passaporte-5-parques">
+                                <div>
+                                    <a href="passaporte-natal-5-parques.html" data-slug="passaporte-space-natal-dez26" class="produto-em-destaque-container">
+                                        <img src="assets/cards/card-2-passaporte-5-parques.png?v=10" class="img-fluid" alt="Passaporte da Diversão VIP Natal - Compre 2 Visite 5 + Space Adventure - Apenas R$ 69,90" aria-label="Vitrine de produtos: PASSAPORTE DE NATAL 5 PARQUES" />
+                                    </a>
+                                </div>
+                            </div>
+
+                            <!-- Card 3: Oceanic Aquarium Compre 1 Ganhe +2 (R$ 69,90) -->
+                            <div class="col-12 col-sm-6 col-md-4 col-lg-3 produto-em-destaque" id="ingresso-natal-aquario">
+                                <div>
+                                    <a href="#comprar-aquario-natal" data-slug="avulso-natal-aquario" class="produto-em-destaque-container">
+                                        <img src="assets/cards/card-3-ingresso-natal-aquario.png?v=10" class="img-fluid" alt="Oceanic Aquarium Balneário Camboriú - Compre 1 Ganhe +2 - R$ 69,90" aria-label="Vitrine de produtos: INGRESSO NATAL OCEANIC AQUARIUM" />
+                                    </a>
+                                </div>
+                            </div>
+
+                            <!-- Card 4: Ingresso Meia-Entrada -->
+                            <div class="col-12 col-sm-6 col-md-4 col-lg-3 produto-em-destaque" id="meia-entrada">
+                                <div>
+                                    <a href="#comprar-meia-entrada" data-slug="avulso-aquario-meia" class="produto-em-destaque-container">
+                                        <img src="assets/cards/card-4-meia-entrada.png" class="img-fluid" alt="Ingresso Meia-Entrada - Compre Já" aria-label="Vitrine de produtos: INGRESSO MEIA-ENTRADA" />
+                                    </a>
+                                </div>
+                            </div>
+
+                            <!-- Card 5: Reagendamento -->
+                            <div class="col-12 col-sm-6 col-md-4 col-lg-3 produto-em-destaque" id="reagendamento">
+                                <div>
+                                    <a href="#acessar-reagendamento" data-slug="reagendamento" class="produto-em-destaque-container">
+                                        <img src="assets/cards/card-5-reagendamento.png" class="img-fluid" alt="Reagendamento - Altere sua data de visita ao Oceanic Aquarium - Acesse Aqui" aria-label="Reagendamento" />
+                                    </a>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Rodapé -->
+    <footer class="container-fluid primarybg">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 col-md">
+                    <img src="assets/images/logo-secundario.png" width="150" style="object-fit: contain;" alt="Oceanic Aquarium" class="logo-footer" />
+                    <ul>
+                        <li class="dados-de-contato">
+                            <div class="dados-de-contato-icone-container">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div>
+                                <a aria-label="Telefone de contato" href="tel:+554733117000">Contato: (47) 3311-7000</a>
+                            </div>
+                        </li>
+
+                        <li class="dados-de-contato">
+                            <div class="dados-de-contato-icone-container">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <a aria-label="E-mail de contato" href="mailto:falecom@grupooceanic.com.br">
+                                    falecom@grupooceanic.com.br
+                                </a>
+                            </div>
+                        </li>
+
+                        <li class="dados-de-contato">
+                            <div class="dados-de-contato-icone-container">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <a aria-label="Localização" href="https://maps.google.com/?q=Rua+4000,+133+Barra+Sul+Centro,+Balneário+Camboriú+SC,+88330-180" target="_blank" rel="noopener">
+                                Rua 4000, 133 Barra Sul Centro, Balneário Camboriú SC, 88330-180
+                            </a>
+                        </li>
+
+                        <li class="dados-de-contato">
+                            <div class="dados-de-contato-icone-container">
+                                <i class="fas fa-globe"></i>
+                            </div>
+                            <a aria-label="Site institucional" href="https://www.oceanicaquarium.com.br/" target="_blank" rel="noopener">
+                                www.oceanicaquarium.com.br
+                            </a>
+                        </li>
+
+                        <li class="dados-de-contato">
+                            <div class="dados-de-contato-icone-container">
+                                <i class="fab fa-whatsapp"></i>
+                            </div>
+                            <a href="https://api.whatsapp.com/send?phone=554733117000" target="_blank" rel="noopener" aria-label="WhatsApp de contato">
+                                +55 (47) 3311-7000
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="row rodape-centralizado">
+                    <div class="col-12 col-md">
+                        <h3 class="text-white orange-text">Institucional</h3>
+                        <ul>
+                            <li><a href="#quem-somos">Quem somos</a></li>
+                            <li><a href="#termos-de-uso">Termos de uso</a></li>
+                            <li><a href="#politica-de-privacidade">Política de Privacidade</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md">
+                    <h3 class="text-white orange-text">Siga nas Redes</h3>
+                    <ul class="redes-sociais-st">
+                        <li>
+                            <a href="https://www.facebook.com/oceanicaquariumoficial" target="_blank" rel="noopener" aria-label="Facebook">
+                                <i class="fab fa-facebook-square"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" aria-label="Twitter">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://www.youtube.com/oceanicaquarium" target="_blank" rel="noopener" aria-label="YouTube">
+                                <i class="fab fa-youtube"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://www.instagram.com/oceanicaquarium/" target="_blank" rel="noopener" aria-label="Instagram">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                        </li>
+                    </ul>
+
+                    <h3 class="text-white orange-text">Formas de Pagamento</h3>
+                    <ul class="pagamento-st">
+                        <li><img src="assets/payments/mastercard-logo.png" alt="Mastercard" /></li>
+                        <li><img src="assets/payments/visa-logo.png" alt="Visa" /></li>
+                        <li><img src="assets/payments/elo-logo.png" alt="Elo" /></li>
+                        <li><img src="assets/payments/diners-logo.png" alt="Diners Club" /></li>
+                        <li><img src="assets/payments/amex-logo.png" alt="American Express" /></li>
+                        <li><img src="assets/payments/hipercard-logo.png" alt="Hipercard" /></li>
+                        <li><img src="assets/payments/pix-logo-fundo-branco.png" alt="Pix" /></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="copyright-pwi">
+            <div>
+                Copyright © 2026 Aquário de Camboriú - OCEANIC ATRATIVOS TURIST. S/A 31.071.677/0001-44 - Todos os direitos reservados. <br />Desenvolvido por
+                <a href="https://www.pwi.com.br/" target="_blank" rel="noopener">PWI</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.3/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/js/bootstrap.min.js"></script>
+    <script src="assets/js/splide.min.js"></script>
+
+    <script>
+        (function () {
+            // Controle do menu mobile lateral (#overlay)
+            var overlayInput = document.getElementById('overlay-input');
+            var overlayBackdrop = document.getElementById('overlay-backdrop');
+
+            function syncBodyScroll() {
+                if (!overlayInput) return;
+                document.body.classList.toggle('stop-scrolling', overlayInput.checked);
+            }
+
+            if (overlayInput) {
+                overlayInput.addEventListener('change', syncBodyScroll);
+            }
+
+            if (overlayBackdrop && overlayInput) {
+                overlayBackdrop.addEventListener('click', function () {
+                    overlayInput.checked = false;
+                    syncBodyScroll();
+                });
+            }
+
+            document.querySelectorAll('.js-close-drawer').forEach(function (link) {
+                link.addEventListener('click', function () {
+                    if (overlayInput) {
+                        overlayInput.checked = false;
+                        syncBodyScroll();
+                    }
+                });
+            });
+
+            // Configuração do Carrossel Hero (Splide)
+            var splideOptions = {
+                type: 'loop',
+                cover: false,
+                autoHeight: true,
+                autoplay: false,
+                pauseOnHover: true,
+                pauseOnFocus: true
+            };
+
+            var splideDesktop = null;
+            var splideMobile = null;
+
+            function mountActiveSlider() {
+                var desktopEl = document.getElementById('splide');
+                var mobileEl = document.getElementById('splideMobile');
+                var isDesktopVisible = desktopEl && window.getComputedStyle(desktopEl).display !== 'none';
+
+                if (isDesktopVisible) {
+                    if (splideMobile) {
+                        splideMobile.destroy();
+                        splideMobile = null;
+                    }
+                    if (!splideDesktop && desktopEl) {
+                        splideDesktop = new Splide('#splide', splideOptions);
+                        splideDesktop.mount();
+                    }
+                } else {
+                    if (splideDesktop) {
+                        splideDesktop.destroy();
+                        splideDesktop = null;
+                    }
+                    if (!splideMobile && mobileEl) {
+                        splideMobile = new Splide('#splideMobile', splideOptions);
+                        splideMobile.mount();
+                    }
+                }
+            }
+
+            document.addEventListener('DOMContentLoaded', function () {
+                mountActiveSlider();
+
+                try {
+                    var itensCarrinho = JSON.parse(localStorage.getItem('oceanic_cart') || '[]');
+                    var totalQtd = itensCarrinho.reduce(function (acc, item) {
+                        return acc + (parseInt(item.quantidade, 10) || 0);
+                    }, 0);
+                    if (totalQtd > 0) {
+                        var badges = document.querySelectorAll('.js-quantidade-carrinho');
+                        for (var i = 0; i < badges.length; i++) {
+                            badges[i].textContent = totalQtd;
+                            badges[i].style.display = 'flex';
+                        }
+                    }
+                } catch (e) {}
+
+                var resizeTimer = null;
+                window.addEventListener('resize', function () {
+                    clearTimeout(resizeTimer);
+                    resizeTimer = setTimeout(mountActiveSlider, 150);
+                });
+            });
+        })();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html itemscope itemtype="http://schema.org/WebPage" lang="pt-br">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+    <meta name="format-detection" content="telephone=no" />
+
+    <title>Pedido Pagamento Pix - Aquário de Camboriú</title>
+    <link rel="icon" href="assets/images/favicon.svg" sizes="any" />
+
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans|Raleway" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Teko:wght@300..700&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap" />
+    <link rel="stylesheet" href="https://use.typekit.net/xbd8iek.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css" />
+
+    <!-- Bootstrap -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/css/bootstrap.min.css" />
+
+    <!-- Oceanic Aquarium Custom Layout -->
+    <link rel="stylesheet" href="assets/css/layout.css" />
+
+    <style type="text/css">
+        .pix-page-wrapper {
+            padding: 18px 0 26px 0;
+            display: flex;
+            justify-content: center;
+        }
+
+        .processo-pix-container {
+            width: 100%;
+            max-width: 450px;
+            margin: 0 auto;
+            padding: 26px 16px 28px 16px;
+            background: #ffffff;
+            color: #1d252b;
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.22);
+            border: 1px solid #c8c8c8;
+            border-top: 5px solid #182d4a;
+            border-radius: 0 0 5px 5px;
+            text-align: center;
+        }
+
+        @media (max-width: 480px) {
+            .processo-pix-container {
+                border-left: none;
+                border-right: none;
+                border-radius: 0;
+            }
+        }
+
+        .processo-pix-container h2 {
+            color: #182d4a;
+            text-transform: none;
+            font-size: 22px;
+            font-weight: 600;
+            line-height: 1.3;
+            margin: 0 0 10px 0;
+        }
+
+        .pagamento-sucesso-desc {
+            font-size: 15.5px;
+            line-height: 1.55;
+            color: #1d252b;
+            max-width: 390px;
+            margin: 0 auto;
+            padding-top: 4px;
+        }
+
+        .pagamento-sucesso-desc strong {
+            font-weight: 700;
+            color: #1d252b;
+        }
+
+        .tempo-expiracao-valor {
+            display: inline-block;
+            font-size: 16px;
+            font-weight: 400;
+            color: #1d252b;
+            margin-top: 1px;
+        }
+
+        .button-container-pagamento-sucesso {
+            margin: 22px auto 22px auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .button-container-pagamento-sucesso #qrCodePix {
+            width: 325px;
+            height: 325px;
+            max-width: calc(100vw - 36px);
+            max-height: calc(100vw - 36px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #ffffff;
+        }
+
+        .button-container-pagamento-sucesso #qrCodePix img,
+        .button-container-pagamento-sucesso #qrCodePix svg,
+        .button-container-pagamento-sucesso #qrCodePix canvas {
+            width: 100% !important;
+            height: 100% !important;
+            display: block;
+            image-rendering: pixelated;
+            image-rendering: crisp-edges;
+        }
+
+        .btn-pix-copia-cola {
+            background-color: #182d4a;
+            color: #ffffff;
+            border: none;
+            border-radius: 5px;
+            width: 215px;
+            height: 46px;
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.2px;
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.3);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background-color 0.2s ease, transform 0.1s ease;
+        }
+
+        .btn-pix-copia-cola:hover,
+        .btn-pix-copia-cola:focus {
+            background-color: #122437;
+            color: #ffffff;
+            outline: none;
+        }
+
+        .btn-pix-copia-cola:active {
+            transform: translateY(1px);
+        }
+
+        .pix-verificar-instrucao {
+            margin: 18px auto 16px auto;
+            font-size: 15.5px;
+            line-height: 1.45;
+            color: #1d252b;
+            max-width: 370px;
+        }
+
+        .btn-pix-verificar {
+            background-color: #6b7888;
+            color: #ffffff;
+            border: none;
+            border-radius: 5px;
+            width: 215px;
+            height: 46px;
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.2px;
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.25);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            cursor: not-allowed;
+            transition: background-color 0.2s ease;
+        }
+
+        .btn-pix-verificar.is-liberado {
+            background-color: #182d4a;
+            cursor: pointer;
+        }
+
+        .btn-pix-verificar.is-liberado:hover,
+        .btn-pix-verificar.is-liberado:focus {
+            background-color: #122437;
+            outline: none;
+        }
+
+        .pix-aviso-rodape {
+            margin: 22px auto 0 auto;
+            font-size: 15px;
+            line-height: 1.45;
+            color: #1d252b;
+            max-width: 385px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header Interno (Azul-Turquesa com Menu e Carrinho Laranja) -->
+    <header class="container-fluid paginas-menu-header-container">
+        <div class="container-fluid menu-container">
+            <div class="row menu-mobile">
+                <div>
+                    <input type="checkbox" id="overlay-input" />
+                    <label for="overlay-input" id="overlay-button" aria-label="Abrir menu"><span></span></label>
+                    <div id="overlay">
+                        <div class="overlay-backdrop" id="overlay-backdrop"></div>
+
+                        <nav class="overlay-panel">
+                            <label for="overlay-input" class="overlay-close" aria-label="Fechar menu">
+                                <span></span>
+                            </label>
+                            <ul class="menu">
+                                <li><a href="index.html">Home</a></li>
+                                <li><a href="index.html#ingressos">Ingressos</a></li>
+                                <li><a href="#minha-conta">Minha Conta</a></li>
+                                <li><a href="#meus-pedidos">Meus Pedidos</a></li>
+
+                                <li class="menu-divider"></li>
+                                <li class="menu-social">
+                                    <span>Siga nas redes</span>
+                                    <ul class="redes-sociais-st-topo">
+                                        <li>
+                                            <a href="https://www.facebook.com/oceanicaquariumoficial" target="_blank" rel="noopener" aria-label="Facebook">
+                                                <i class="fab fa-facebook-square"></i>
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="#" aria-label="Twitter">
+                                                <i class="fab fa-twitter"></i>
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="https://www.youtube.com/oceanicaquarium" target="_blank" rel="noopener" aria-label="YouTube">
+                                                <i class="fab fa-youtube"></i>
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="https://www.instagram.com/oceanicaquarium/" target="_blank" rel="noopener" aria-label="Instagram">
+                                                <i class="fab fa-instagram"></i>
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="https://api.whatsapp.com/send?phone=554733117000" target="_blank" rel="noopener" aria-label="WhatsApp">
+                                                <i class="fab fa-whatsapp" aria-hidden="true"></i>
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </li>
+                                <li class="menu-divider"></li>
+                                <li>
+                                    <div>
+                                        <a class="duvidas-frequentes-mob" href="#duvidas">
+                                            <i class="far fa-question-circle"></i> Dúvidas Frequentes
+                                        </a>
+                                    </div>
+                                </li>
+                            </ul>
+                        </nav>
+                    </div>
+                </div>
+
+                <div class="logo-mobile col">
+                    <a href="index.html" class="logo-mobile-container" aria-label="Oceanic Aquarium">
+                        <img src="assets/images/logo-principal.svg" alt="Oceanic Aquarium" class="img-fluid" />
+                    </a>
+                </div>
+
+                <div class="position-relative">
+                    <div class="container-carrinho">
+                        <span class="quantidade-carrinho js-quantidade-carrinho" style="display:none; position:absolute; top:-6px; right:-6px; background:#ec572e; color:#fff; border-radius:50%; width:18px; height:18px; font-size:11px; font-weight:700; align-items:center; justify-content:center;">0</span>
+                    </div>
+                    <a href="carrinho.html" class="float-right" aria-label="Carrinho">
+                        <img src="assets/images/carrinho-aquario-camboriu.svg" alt="Carrinho" class="img-fluid carrinho" />
+                    </a>
+                </div>
+            </div>
+
+            <!-- Menu Desktop -->
+            <div class="row menu-desktop">
+                <div class="col-4 align-self-center">
+                    <ul class="redes-sociais-st-topo">
+                        <li>
+                            <a href="https://www.facebook.com/oceanicaquariumoficial" class="rede-socias-icone-pers facebook-ico" target="_blank" rel="noopener" aria-label="Facebook">
+                                <i class="fab fa-facebook-square"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="rede-socias-icone-pers twitter-ico" aria-label="Twitter">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://www.youtube.com/oceanicaquarium" class="rede-socias-icone-pers youtube-ico" target="_blank" rel="noopener" aria-label="YouTube">
+                                <i class="fab fa-youtube"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://www.instagram.com/oceanicaquarium/" class="rede-socias-icone-pers instagram-ico" target="_blank" rel="noopener" aria-label="Instagram">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://api.whatsapp.com/send?phone=554733117000" class="rede-socias-icone-pers whatsapp-ico" target="_blank" rel="noopener" aria-label="WhatsApp">
+                                <i class="fab fa-whatsapp" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="col align-self-center"></div>
+                <div class="col-4 align-self-center">
+                    <div class="menu-desktop-right-container">
+                        <div>
+                            <a href="#duvidas" class="duvidas-menu-desktop-nma-container" aria-label="Dúvidas frequentes">
+                                <i class="far fa-question-circle"></i> Dúvidas Frequentes
+                            </a>
+                        </div>
+                        <a href="carrinho.html" aria-label="Acessar itens no carrinho">
+                            <div class="container-carrinho carrinho-container carrinho-container-nma">
+                                <img src="assets/images/carrinho-white.svg" alt="Carrinho" class="img-fluid carrinho" />
+                                <div>Carrinho</div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row menu-desktop menu-desktop-links">
+                <div class="col-5 align-self-center">
+                    <ul class="menu-principal-st desktop-menu-nma">
+                        <li class="menu-principal-st-itens-left home-item">
+                            <a href="index.html" aria-label="Página inicial (home)">Home</a>
+                        </li>
+                        <li class="menu-principal-st-itens-left ingresso-item">
+                            <a href="index.html#ingressos" aria-label="Área de Ingressos">Ingressos</a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="col align-self-center">
+                    <ul class="menu-principal-st">
+                        <li class="menu-principal-logotipo logo-novo-menu-aquario-container logo-menu-imerso-mar">
+                            <a href="index.html" aria-label="Oceanic Aquarium">
+                                <img src="assets/images/logo-secundario.png" alt="Oceanic Aquarium" class="img-fluid" />
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="col-5 align-self-center">
+                    <ul class="menu-principal-st desktop-menu-nma">
+                        <li class="menu-principal-st-itens-right pedidos-item">
+                            <a href="#meus-pedidos" aria-label="Meus Pedidos">Pedidos</a>
+                        </li>
+                        <li class="menu-principal-st-itens-right entrar-item">
+                            <a href="#minha-conta" aria-label="Entrar/Logar">Entrar</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Conteúdo Pagamento Pix -->
+    <div class="conteudo-body">
+        <!-- Breadcrumb -->
+        <div class="container-fluid breadcrumb-st">
+            <div class="container">
+                <div class="row">
+                    <div class="col">
+                        <a href="index.html">Home</a> / <a href="#">Pedido Pagamento Pix</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card Central Pedido Pix -->
+        <div class="pix-page-wrapper">
+            <div class="processo-pix-container">
+                <h2>Pedido gerado com sucesso</h2>
+
+                <div class="pagamento-sucesso-desc">
+                    Agora é só efetuar o pagamento do <strong>QR Code Pix</strong>
+                    ou clique no botão <strong>Copia e Cola</strong> para copiar o
+                    código de pagamento.<br />
+                    Tempo para expiração:<br />
+                    <span class="tempo-expiracao-valor" id="js-tempo-expiracao">02:30</span>
+                </div>
+
+                <div class="button-container-pagamento-sucesso">
+                    <div id="qrCodePix" aria-label="QR Code Pix para pagamento"></div>
+                </div>
+
+                <div>
+                    <button type="button" id="js-btn-copia-cola" class="btn-pix-copia-cola">
+                        PIX COPIA E COLA
+                    </button>
+                </div>
+
+                <p class="pix-verificar-instrucao">
+                    Caso já tenha efetuado o pagamento, clique no botão abaixo para verificá-lo
+                </p>
+
+                <div>
+                    <button type="button" id="js-btn-verificar-pix" class="btn-pix-verificar" disabled>
+                        <i class="fa-solid fa-money-bill-transfer"></i>
+                        <span id="js-verificar-label">25 SEGUNDOS</span>
+                    </button>
+                </div>
+
+                <p class="pix-aviso-rodape">
+                    *Após a expiração do seu Pix será gerado um novo automaticamente, caso tenha efetuado o pagamento apenas aguarde.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Rodapé -->
+    <footer class="container-fluid primarybg">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 col-md">
+                    <img src="assets/images/logo-secundario.png" width="150" style="object-fit: contain;" alt="Oceanic Aquarium" class="logo-footer" />
+                    <ul>
+                        <li class="dados-de-contato">
+                            <div class="dados-de-contato-icone-container">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div>
+                                <a aria-label="Telefone de contato" href="tel:+554733117000">Contato: (47) 3311-7000</a>
+                            </div>
+                        </li>
+
+                        <li class="dados-de-contato">
+                            <div class="dados-de-contato-icone-container">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <a aria-label="E-mail de contato" href="mailto:falecom@grupooceanic.com.br">
+                                    falecom@grupooceanic.com.br
+                                </a>
+                            </div>
+                        </li>
+
+                        <li class="dados-de-contato">
+                            <div class="dados-de-contato-icone-container">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <a aria-label="Localização" href="https://maps.google.com/?q=Rua+4000,+133+Barra+Sul+Centro,+Balneário+Camboriú+SC,+88330-180" target="_blank" rel="noopener">
+                                Rua 4000, 133 Barra Sul Centro, Balneário Camboriú SC, 88330-180
+                            </a>
+                        </li>
+
+                        <li class="dados-de-contato">
+                            <div class="dados-de-contato-icone-container">
+                                <i class="fas fa-globe"></i>
+                            </div>
+                            <a aria-label="Site institucional" href="https://www.oceanicaquarium.com.br/" target="_blank" rel="noopener">
+                                www.oceanicaquarium.com.br
+                            </a>
+                        </li>
+
+                        <li class="dados-de-contato">
+                            <div class="dados-de-contato-icone-container">
+                                <i class="fab fa-whatsapp"></i>
+                            </div>
+                            <a href="https://api.whatsapp.com/send?phone=554733117000" target="_blank" rel="noopener" aria-label="WhatsApp de contato">
+                                +55 (47) 3311-7000
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="row rodape-centralizado">
+                    <div class="col-12 col-md">
+                        <h3 class="text-white orange-text">Institucional</h3>
+                        <ul>
+                            <li><a href="#quem-somos">Quem somos</a></li>
+                            <li><a href="#termos-de-uso">Termos de uso</a></li>
+                            <li><a href="#politica-de-privacidade">Política de Privacidade</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md">
+                    <h3 class="text-white orange-text">Siga nas Redes</h3>
+                    <ul class="redes-sociais-st">
+                        <li>
+                            <a href="https://www.facebook.com/oceanicaquariumoficial" target="_blank" rel="noopener" aria-label="Facebook">
+                                <i class="fab fa-facebook-square"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" aria-label="Twitter">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://www.youtube.com/oceanicaquarium" target="_blank" rel="noopener" aria-label="YouTube">
+                                <i class="fab fa-youtube"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://www.instagram.com/oceanicaquarium/" target="_blank" rel="noopener" aria-label="Instagram">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                        </li>
+                    </ul>
+
+                    <h3 class="text-white orange-text">Formas de Pagamento</h3>
+                    <ul class="pagamento-st">
+                        <li><img src="assets/payments/mastercard-logo.png" alt="Mastercard" /></li>
+                        <li><img src="assets/payments/visa-logo.png" alt="Visa" /></li>
+                        <li><img src="assets/payments/elo-logo.png" alt="Elo" /></li>
+                        <li><img src="assets/payments/diners-logo.png" alt="Diners Club" /></li>
+                        <li><img src="assets/payments/amex-logo.png" alt="American Express" /></li>
+                        <li><img src="assets/payments/hipercard-logo.png" alt="Hipercard" /></li>
+                        <li><img src="assets/payments/pix-logo-fundo-branco.png" alt="Pix" /></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="copyright-pwi">
+            <div>
+                Copyright © 2026 Aquário de Camboriú - OCEANIC ATRATIVOS TURIST. S/A 31.071.677/0001-44 - Todos os direitos reservados. <br />Desenvolvido por
+                <a href="https://www.pwi.com.br/" target="_blank" rel="noopener">PWI</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.3/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/js/bootstrap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+    <script src="assets/js/qrcode.min.js"></script>
+
+    <script>
+        (function () {
+            // Controle do menu mobile lateral (#overlay)
+            var overlayInput = document.getElementById('overlay-input');
+            var overlayBackdrop = document.getElementById('overlay-backdrop');
+
+            function syncBodyScroll() {
+                if (!overlayInput) return;
+                document.body.classList.toggle('stop-scrolling', overlayInput.checked);
+            }
+
+            if (overlayInput) overlayInput.addEventListener('change', syncBodyScroll);
+            if (overlayBackdrop && overlayInput) {
+                overlayBackdrop.addEventListener('click', function () {
+                    overlayInput.checked = false;
+                    syncBodyScroll();
+                });
+            }
+
+            // Badge do carrinho no header
+            function atualizarBadgeCarrinho() {
+                try {
+                    var itens = JSON.parse(localStorage.getItem('oceanic_cart') || '[]');
+                    var totalQtd = itens.reduce(function (acc, item) {
+                        return acc + (parseInt(item.quantidade, 10) || 0);
+                    }, 0);
+                    var $badge = $('.js-quantidade-carrinho');
+                    if (totalQtd > 0) {
+                        $badge.text(totalQtd).css('display', 'flex');
+                    } else {
+                        $badge.hide();
+                    }
+                } catch (e) {}
+            }
+
+            // Obtém o valor total do pedido no carrinho
+            function obterTotalPedido() {
+                try {
+                    var salvo = parseFloat(localStorage.getItem('oceanic_total'));
+                    if (salvo > 0) return salvo;
+                    var itens = JSON.parse(localStorage.getItem('oceanic_cart') || '[]');
+                    if (Array.isArray(itens) && itens.length > 0) {
+                        var soma = itens.reduce(function (acc, item) {
+                            return acc + ((parseFloat(item.preco) || 0) * (parseInt(item.quantidade, 10) || 0));
+                        }, 0);
+                        if (soma > 0) return soma;
+                    }
+                } catch (e) {}
+                return 59.90;
+            }
+
+            function obterOuCriarSessionId() {
+                try {
+                    var sid = localStorage.getItem('oceanic_session_id');
+                    if (!sid) {
+                        sid = 'sess_' + Date.now() + '_' + Math.random().toString(36).slice(2, 10);
+                        localStorage.setItem('oceanic_session_id', sid);
+                    }
+                    return sid;
+                } catch (e) {
+                    return 'sess_anon';
+                }
+            }
+
+            // Utilitários EMVCo BRCode Pix (CRC16-CCITT)
+            function emvField(id, value) {
+                var str = String(value);
+                var len = str.length < 10 ? '0' + str.length : String(str.length);
+                return id + len + str;
+            }
+
+            function crc16CCITT(payload) {
+                var crc = 0xFFFF;
+                for (var i = 0; i < payload.length; i++) {
+                    crc ^= (payload.charCodeAt(i) << 8);
+                    for (var j = 0; j < 8; j++) {
+                        if ((crc & 0x8000) !== 0) {
+                            crc = ((crc << 1) ^ 0x1021) & 0xFFFF;
+                        } else {
+                            crc = (crc << 1) & 0xFFFF;
+                        }
+                    }
+                }
+                return ('0000' + crc.toString(16).toUpperCase()).slice(-4);
+            }
+
+            function gerarPayloadPix(valor, sufixoTx) {
+                var gui = emvField('00', 'br.gov.bcb.pix');
+                var chave = emvField('01', '31071677000144');
+                var infoAdicional = emvField('02', 'PEDIDO OCEANIC ' + sufixoTx);
+                var merchantAccount = emvField('26', gui + chave + infoAdicional);
+
+                var txid = emvField('05', ('OCEANIC' + sufixoTx).slice(0, 25));
+                var additionalData = emvField('62', txid);
+
+                var semCrc =
+                    emvField('00', '01') +
+                    emvField('01', '12') +
+                    merchantAccount +
+                    emvField('52', '0000') +
+                    emvField('53', '986') +
+                    emvField('54', Number(valor).toFixed(2)) +
+                    emvField('58', 'BR') +
+                    emvField('59', 'OCEANIC AQUARIUM') +
+                    emvField('60', 'BALNEARIO CAMBO') +
+                    additionalData +
+                    '6304';
+
+                return semCrc + crc16CCITT(semCrc);
+            }
+
+            var pixPayloadAtual = '';
+            var pedidoIdSupabase = null;
+
+            function renderizarQrCode(payload) {
+                pixPayloadAtual = payload;
+                window.PIX_PAYLOAD = payload;
+                var container = document.getElementById('qrCodePix');
+                if (!container) return;
+
+                if (typeof qrcode === 'function') {
+                    var qr = qrcode(0, 'M');
+                    qr.addData(payload);
+                    qr.make();
+                    container.innerHTML = qr.createSvgTag({
+                        cellSize: 8,
+                        margin: 0,
+                        scalable: true
+                    });
+                }
+            }
+
+            function registrarPedidoSupabase() {
+                try {
+                    var itens = JSON.parse(localStorage.getItem('oceanic_cart') || '[]');
+                    if (!Array.isArray(itens) || itens.length === 0) return;
+                    var desconto = parseFloat(localStorage.getItem('oceanic_discount') || '0') || 0;
+                    var cupom = localStorage.getItem('oceanic_coupon_code') || null;
+
+                    fetch('/api/orders', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            sessionId: obterOuCriarSessionId(),
+                            items: itens,
+                            discount: desconto,
+                            couponCode: cupom
+                        })
+                    })
+                        .then(function (resp) {
+                            if (!resp.ok) throw new Error('local');
+                            return resp.json();
+                        })
+                        .then(function (res) {
+                            if (res && res.order && res.order.pix_payload) {
+                                pedidoIdSupabase = res.order.id;
+                                if (!window.CUSTOM_PIX_PAYLOAD) {
+                                    renderizarQrCode(res.order.pix_payload);
+                                }
+                            }
+                        })
+                        .catch(function () {});
+                } catch (e) {}
+            }
+
+            function gerarNovoPix() {
+                var sufixo = Math.floor(100000 + Math.random() * 900000);
+                var total = obterTotalPedido();
+                var payload = window.CUSTOM_PIX_PAYLOAD || gerarPayloadPix(total, sufixo);
+                renderizarQrCode(payload);
+                registrarPedidoSupabase();
+            }
+
+            // Permite injetar um Pix real de gateway externo se necessário
+            window.definirPixPayload = function (novoPayload) {
+                if (!novoPayload) return;
+                window.CUSTOM_PIX_PAYLOAD = novoPayload;
+                renderizarQrCode(novoPayload);
+            };
+
+            function notificar(texto, cor) {
+                if (typeof Toastify === 'function') {
+                    Toastify({
+                        text: texto,
+                        duration: 3000,
+                        close: true,
+                        gravity: 'bottom',
+                        position: 'right',
+                        backgroundColor: cor || '#182d4a'
+                    }).showToast();
+                }
+            }
+
+            function copiarTexto(texto) {
+                if (navigator.clipboard && window.isSecureContext) {
+                    return navigator.clipboard.writeText(texto);
+                }
+                return new Promise(function (resolve, reject) {
+                    try {
+                        var ta = document.createElement('textarea');
+                        ta.value = texto;
+                        ta.style.position = 'fixed';
+                        ta.style.opacity = '0';
+                        document.body.appendChild(ta);
+                        ta.focus();
+                        ta.select();
+                        document.execCommand('copy');
+                        document.body.removeChild(ta);
+                        resolve();
+                    } catch (err) {
+                        reject(err);
+                    }
+                });
+            }
+
+            $(function () {
+                atualizarBadgeCarrinho();
+                gerarNovoPix();
+
+                // Contador de expiração do Pix (02:30 -> 00:00 e regenera automaticamente)
+                var segundosExpiracao = 150;
+                var $expiracao = $('#js-tempo-expiracao');
+
+                function atualizarTextoExpiracao() {
+                    var min = Math.floor(segundosExpiracao / 60);
+                    var seg = segundosExpiracao % 60;
+                    var minStr = min < 10 ? '0' + min : String(min);
+                    var segStr = seg < 10 ? '0' + seg : String(seg);
+                    $expiracao.text(minStr + ':' + segStr);
+                }
+
+                atualizarTextoExpiracao();
+                setInterval(function () {
+                    segundosExpiracao -= 1;
+                    if (segundosExpiracao < 0) {
+                        segundosExpiracao = 150;
+                        delete window.CUSTOM_PIX_PAYLOAD;
+                        gerarNovoPix();
+                        notificar('Novo QR Code Pix gerado automaticamente.', '#182d4a');
+                    }
+                    atualizarTextoExpiracao();
+                }, 1000);
+
+                // Botão PIX COPIA E COLA
+                $('#js-btn-copia-cola').on('click', function () {
+                    if (!pixPayloadAtual) return;
+                    copiarTexto(pixPayloadAtual).then(function () {
+                        notificar('Código Pix Copia e Cola copiado!', 'linear-gradient(to right, #00b09b, #96c93d)');
+                    }).catch(function () {
+                        notificar('Não foi possível copiar automaticamente.', '#dc3545');
+                    });
+                });
+
+                // Botão de verificação com contagem regressiva (25 SEGUNDOS -> VERIFICAR PAGAMENTO)
+                var segundosVerificar = 25;
+                var $btnVerificar = $('#js-btn-verificar-pix');
+                var $labelVerificar = $('#js-verificar-label');
+                var timerVerificar = null;
+
+                function iniciarContagemVerificacao(segundosIniciais) {
+                    segundosVerificar = segundosIniciais;
+                    $btnVerificar.prop('disabled', true).removeClass('is-liberado');
+                    if (timerVerificar) clearInterval(timerVerificar);
+
+                    function renderLabel() {
+                        if (segundosVerificar > 0) {
+                            var sufixo = segundosVerificar === 1 ? ' SEGUNDO' : ' SEGUNDOS';
+                            $labelVerificar.text(segundosVerificar + sufixo);
+                        } else {
+                            clearInterval(timerVerificar);
+                            $btnVerificar.prop('disabled', false).addClass('is-liberado');
+                            $labelVerificar.text('VERIFICAR PAGAMENTO');
+                        }
+                    }
+
+                    renderLabel();
+                    timerVerificar = setInterval(function () {
+                        segundosVerificar -= 1;
+                        renderLabel();
+                    }, 1000);
+                }
+
+                iniciarContagemVerificacao(25);
+
+                $btnVerificar.on('click', function () {
+                    if ($btnVerificar.prop('disabled')) return;
+
+                    if (!pedidoIdSupabase) {
+                        notificar('Pagamento ainda não identificado. Caso já tenha pago, aguarde alguns instantes.', '#182d4a');
+                        iniciarContagemVerificacao(25);
+                        return;
+                    }
+
+                    fetch('/api/orders?id=' + encodeURIComponent(pedidoIdSupabase))
+                        .then(function (resp) {
+                            if (!resp.ok) throw new Error('local');
+                            return resp.json();
+                        })
+                        .then(function (res) {
+                            if (res && res.order && res.order.status === 'paid') {
+                                notificar('Pagamento confirmado com sucesso!', 'linear-gradient(to right, #00b09b, #96c93d)');
+                                $btnVerificar.prop('disabled', true).removeClass('is-liberado');
+                                $labelVerificar.text('PAGAMENTO APROVADO');
+                            } else {
+                                notificar('Pagamento ainda não identificado. Caso já tenha pago, aguarde alguns instantes.', '#182d4a');
+                                iniciarContagemVerificacao(25);
+                            }
+                        })
+                        .catch(function () {
+                            notificar('Pagamento ainda não identificado. Caso já tenha pago, aguarde alguns instantes.', '#182d4a');
+                            iniciarContagemVerificacao(25);
+                        });
+                });
+            });
+        })();
+    </script>
+</body>
+
+</html>

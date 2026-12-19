@@ -1,0 +1,9 @@
+{
+  "name": "oceanic-aquarium",
+  "version": "1.0.0",
+  "private": true,
+  "description": "E-commerce Oceanic Aquarium - Vercel + Supabase",
+  "dependencies": {
+    "@supabase/supabase-js": "^2.49.1"
+  }
+}

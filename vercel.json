@@ -1,0 +1,25 @@
+{
+  "version": 2,
+  "cleanUrls": false,
+  "trailingSlash": false,
+  "rewrites": [
+    { "source": "/", "destination": "/index.html" },
+    { "source": "/passaporte-4-parques", "destination": "/passaporte-natal-4-parques.html" },
+    { "source": "/passaporte-5-parques", "destination": "/passaporte-natal-5-parques.html" },
+    { "source": "/produto/vitrine/passaporte-natal-dez26", "destination": "/passaporte-natal-4-parques.html" },
+    { "source": "/produto/vitrine/passaporte-space-natal-dez26", "destination": "/passaporte-natal-5-parques.html" },
+    { "source": "/carrinho", "destination": "/carrinho.html" },
+    { "source": "/pagamento-pix", "destination": "/pagamento-pix.html" }
+  ],
+  "headers": [
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    }
+  ]
+}
