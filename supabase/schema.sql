@@ -30,7 +30,7 @@ CREATE TABLE IF NOT EXISTS public.store_settings (
   pix_key VARCHAR(150) NOT NULL DEFAULT '31071677000144',
   pix_merchant_name VARCHAR(25) NOT NULL DEFAULT 'OCEANIC AQUARIUM',
   pix_merchant_city VARCHAR(15) NOT NULL DEFAULT 'BALNEARIO CAMBO',
-  pix_expiration_seconds INTEGER NOT NULL DEFAULT 150,
+  pix_expiration_seconds INTEGER NOT NULL DEFAULT 300,
   nexora_api_key TEXT DEFAULT '',
   nexora_webhook_secret TEXT DEFAULT '',
   whatsapp_number VARCHAR(30) DEFAULT '',
@@ -440,7 +440,7 @@ INSERT INTO public.store_settings (
   '31071677000144',
   'OCEANIC AQUARIUM',
   'BALNEARIO CAMBO',
-  150,
+  300,
   ''
 )
 ON CONFLICT (id) DO NOTHING;

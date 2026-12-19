@@ -371,7 +371,7 @@
                     ou clique no botão <strong>Copia e Cola</strong> para copiar o
                     código de pagamento.<br />
                     Tempo para expiração:<br />
-                    <span class="tempo-expiracao-valor" id="js-tempo-expiracao">02:30</span>
+                    <span class="tempo-expiracao-valor" id="js-tempo-expiracao">05:00</span>
                 </div>
 
                 <div class="button-container-pagamento-sucesso">
@@ -797,8 +797,8 @@
                 atualizarBadgeCarrinho();
                 gerarNovoPix();
 
-                // Contador de expiração do Pix (02:30 -> 00:00 e regenera automaticamente)
-                var segundosExpiracao = 150;
+                // Contador de expiração do Pix (05:00 -> 00:00 e regenera automaticamente)
+                var segundosExpiracao = 300;
                 var $expiracao = $('#js-tempo-expiracao');
 
                 function atualizarTextoExpiracao() {
@@ -817,7 +817,7 @@
                     }
                     segundosExpiracao -= 1;
                     if (segundosExpiracao < 0) {
-                        segundosExpiracao = 150;
+                        segundosExpiracao = 300;
                         delete window.CUSTOM_PIX_PAYLOAD;
                         gerarNovoPix();
                         notificar('Novo QR Code Pix gerado automaticamente.', '#182d4a');
@@ -917,7 +917,7 @@
                                 $labelVerificar.text('PAGAMENTO APROVADO');
                                 notificar('Pagamento Pix confirmado com sucesso!', 'linear-gradient(to right, #00b09b, #96c93d)');
                             } else if (res && res.canceled) {
-                                segundosExpiracao = 150;
+                                segundosExpiracao = 300;
                                 atualizarTextoExpiracao();
                                 gerarNovoPix();
                                 notificar('Cobrança expirada. Geramos um novo Pix automaticamente.', '#182d4a');
